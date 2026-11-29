@@ -24,3 +24,16 @@ fetches, since the warehouse has no product for them.
 A fault seen in the warehouse's massing: a low building whose outline overlaps a tower's surveyed footprint takes the
 tower's height (Golden Gateway Garage, two storeys, 115.7 m). The survey match should weigh overlap by area, or
 refuse a height far above what the storeys say. Added to `todo.md`.
+
+## The two points left, done (28 November, Pacific)
+
+Anselm: "Fix those last two points".
+
+- The massing fault is fixed in the data tool (`dataservice` `cdd8db7`): a borrowed height must come from an outline
+  of like size, and a survey height under half of what the map states gives way to the map. New item
+  `buildings/massing/san-francisco-bay/2026-11-29`; the garage is 8.3 m, Salesforce Tower 326 m (was 0.2). The
+  account and the counts are in `dataservice/devlog/20261129-heights-by-size-and-four-bay-products.md`. No other
+  place's massing was remade, so the Palisades and Portland massing keep the old rule's heights.
+- Four more products for the place (elevation with sea floor, NHDPlus streams, Marin vegetation, street trees) through
+  a new recipe, `arcgis-features`. The Bay Area model reads all six of its mapped layers from the store and has no
+  fetch script of its own left. Pushed and published; looked at live. The store is 66 products.
