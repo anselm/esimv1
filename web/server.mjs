@@ -308,7 +308,7 @@ function sendJsonlTopic(req, res, file, topic) {
 // ESIM_DATA_HOST names a host (data.earthlight.cloud) under which this server passes on the esimv1-data
 // store kept in the bucket under data/: files only, readable from any origin. A stand-in until the
 // store has a public bucket of its own; the addresses are the ones it will keep.
-const DATA_HOST = (process.env.ESIM_DATA_HOST || '').toLowerCase()
+const DATA_HOSTS = new Set((process.env.ESIM_DATA_HOST || '').toLowerCase().split(',').map(h => h.trim()).filter(Boolean))   // one host or several, comma separated
 function serveData(req, res, url) {
   res.setHeader('Access-Control-Allow-Origin', '*')
   if (req.method !== 'GET' && req.method !== 'HEAD') { res.statusCode = 405; return res.end('read only') }
@@ -318,7 +318,7 @@ function serveData(req, res, url) {
 }
 function serveStatic(req, res) {
   const url = decodeURIComponent((req.url || '/').split('?')[0])
-  if (DATA_HOST && STORE && (req.headers['x-forwarded-host'] || req.headers.host || '').toLowerCase().split(':')[0] === DATA_HOST) return serveData(req, res, url)
+  if (DATA_HOSTS.size && STORE && DATA_HOSTS.has((req.headers['x-forwarded-host'] || req.headers.host || '').toLowerCase().split(':')[0])) return serveData(req, res, url)
   const query = new URLSearchParams((req.url || '').split('?')[1] || '')
   const under = (prefix, root) => {
     const file = path.resolve(root, url.slice(prefix.length))

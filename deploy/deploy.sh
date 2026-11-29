@@ -7,7 +7,7 @@
 #   deploy/deploy.sh esimv1
 #   STORE_FIRST=1 deploy/deploy.sh esimv1    the VM asks the bucket before its own disk (to test the bucket while runs are still on the VM)
 #   PRUNE_RUNS=1 deploy/deploy.sh esimv1     also remove run folders from the VM, once the bucket is known to serve them
-#   DATA_HOST=data.earthlight.cloud deploy/deploy.sh esimv1   the VM also answers for that host with the esimv1-data store under data/ in the bucket
+#   DATA_HOST=data.earthlight.cloud,data.digitaltwins.wiki deploy/deploy.sh esimv1   the VM also answers for those hosts with the esimv1-data store under data/ in the bucket
 set -euo pipefail
 VM=${1:?vm name}
 HERE=$(cd "$(dirname "$0")/.." && pwd)
