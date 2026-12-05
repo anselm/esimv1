@@ -3,7 +3,7 @@
 <!-- author: Claude -->
 <!-- ordered-by: Anselm -->
 <!-- written: 2026-11-21 -->
-<!-- revised: 2026-11-21 -->
+<!-- revised: 2026-12-05 -->
 <!-- revision: 1 -->
 # How to write your own digital twin
 
@@ -11,6 +11,9 @@ This guide is for a person about to build a simulation of a real place or system
 a language model helping them. It is written to be loaded whole into a model's context:
 the plain Markdown file is at `/docs/guides/writing-a-digital-twin.md`, and each section
 can be read on its own.
+
+Its companion, [Building a simulation from scratch, with a language model](/docs/guides/building-a-simulation-from-scratch),
+gives the order of work from the first day. This page describes the parts.
 
 It is about how, not what or why. "Digital twin" is used loosely here for any running
 model of a real place or system that is tied to real data: a watershed, a fire, a city

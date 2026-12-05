@@ -60,10 +60,11 @@
   <p class="mt-6 muted text-sm">loading…</p>
 {:else}
   <!-- reference pages that are drawn from the engine itself -->
-  <section class="mt-8 grid gap-3 sm:grid-cols-3">
+  <section class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
     <a use:link={{ kinds: true }} class="rounded-[3px] border border-neutral-200 p-3 hover:border-brand dark:border-neutral-800"><div class="font-medium">Module kinds</div><p class="mt-0.5 text-xs muted">Every kind of module a scenario can use, by layer, described by itself.</p></a>
     <a use:link={{ doc: 'system/sources' }} class="rounded-[3px] border border-neutral-200 p-3 hover:border-brand dark:border-neutral-800"><div class="font-medium">Data sources</div><p class="mt-0.5 text-xs muted">Every dataset the engine reads: where it comes from, its licence, who uses it.</p></a>
     <a use:link={{ doc: 'system/limits' }} class="rounded-[3px] border border-neutral-200 p-3 hover:border-brand dark:border-neutral-800"><div class="font-medium">Limits today</div><p class="mt-0.5 text-xs muted">The known faults of each model, kept current.</p></a>
+    <a use:link={{ doc: 'guides/building-a-simulation-from-scratch' }} class="rounded-[3px] border border-brand/50 p-3 hover:border-brand"><div class="font-medium">Build your own</div><p class="mt-0.5 text-xs muted">A guide to give to your language model: from nothing to a first simulation, on any engine.</p></a>
   </section>
   {#each areas as [area, list] (area)}
     <!-- an area: a large heading with a rule; its sections: small coloured capitals; its pages: plain rows, indented -->

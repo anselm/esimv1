@@ -18,6 +18,8 @@
   let draft = $state('')
   let newPath = $state('')
   let busy = $state(false)
+  let copied = $state(false)
+  async function copy() { try { await navigator.clipboard.writeText(md); copied = true; setTimeout(() => (copied = false), 2000) } catch { copied = false } }
 
   async function load() {
     if (isNew) { md = ''; const today = new Date().toISOString().slice(0, 10); draft = `<!-- author: your name -->\n<!-- written: ${today} -->\n<!-- revised: ${today} -->\n<!-- revision: 1 -->\n# Title\n\nWhat this page is for, in a sentence.\n`; editing = true; return }
@@ -77,7 +79,7 @@
 {:else}
   <article class="doc max-w-3xl">
     <div class="mono mb-4 text-xs muted">
-      <div>docs/{path}.md</div>
+      <div>docs/{path}.md · <a href={`/docs/${path}.md`} target="_blank" rel="noopener" class="hover:text-brand" title="the plain Markdown file, to attach to a language model">plain file</a> · <button class="hover:text-brand" onclick={copy} title="copy the whole page as Markdown, to paste into a language model">{copied ? 'copied' : 'copy for a model'}</button></div>
       {#if stamp}
         {#snippet who(name)}{#if handleOf(name)}<a use:link={{ area: handleOf(name) }} class="hover:text-brand">@{handleOf(name)}</a>{:else}{name}{/if}{/snippet}
         <div class="mt-1" data-stamp>

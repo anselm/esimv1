@@ -1,0 +1,14 @@
+# esimv1
+
+> A whole-system simulator built from small modules on one clock, and a set of scenarios made with it. The guides below are written to be given whole to a language model.
+
+## Guides
+
+- [Building a simulation from scratch, with a language model](/docs/guides/building-a-simulation-from-scratch.md): the order of work from nothing to a first checked simulation, for a person and a model working together, on any engine.
+- [How to write your own digital twin](/docs/guides/writing-a-digital-twin.md): the parts of a simulator and the questions around one.
+
+## The engine
+
+- [Overview](/docs/system/overview.md)
+- [Honesty](/docs/system/honesty.md): the rules on sources, guesses and checks.
+- [Limits today](/docs/system/limits.md): the known faults of each model.
