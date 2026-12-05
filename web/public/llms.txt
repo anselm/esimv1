@@ -4,7 +4,8 @@
 
 ## Guides
 
-- [Building a simulation from scratch, with a language model](/docs/guides/building-a-simulation-from-scratch.md): the order of work from nothing to a first checked simulation, for a person and a model working together, on any engine.
+- [Building a simulation from scratch, with a language model](/docs/guides/building-a-simulation-from-scratch.md): goals, approaches, open data sources by layer and the order of work from nothing to a first checked simulation, for a person and a model working together. It assumes no engine.
+- [A simulation protocol](/docs/guides/simulation-protocol.md): the same practices as numbered rules with four levels of conformance, for stating or auditing what a simulation guarantees.
 - [How to write your own digital twin](/docs/guides/writing-a-digital-twin.md): the parts of a simulator and the questions around one.
 
 ## The engine

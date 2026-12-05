@@ -4,42 +4,44 @@
 <!-- ordered-by: Anselm -->
 <!-- written: 2026-12-05 -->
 <!-- revised: 2026-12-05 -->
-<!-- revision: 1 -->
+<!-- revision: 2 -->
 # Building a simulation from scratch, with a language model
 
 This page is for two readers working together: a person who wants to build a simulation of
 a real place or system, and a language model helping them. It takes the pair from nothing
 to a first simulation that runs, is checked against something real, and can be shown to
-other people.
+other people. It covers what such a simulation is for, the approaches to choose between,
+where the data comes from, and the order of work.
 
-**To use it, give the whole page to your model.** The plain file is at
-`/docs/guides/building-a-simulation-from-scratch.md` on this site and at
-`https://raw.githubusercontent.com/anselm/esimv1/main/docs/guides/building-a-simulation-from-scratch.md`.
-Attach it, paste it, or put it in a project's instructions, then say what you want to
-build. The section [For the language model](#for-the-language-model) near the end tells
-the model how to behave with it. No part of it requires esimv1 or any other engine.
+It stands alone. It assumes no engine, no product and no programming language, and
+nothing in it has to be installed. Where it cites a pattern, the pattern comes from one
+project's experience and is described fully enough to copy or reject.
 
-It is a companion to [How to write your own digital twin](/docs/guides/writing-a-digital-twin).
-That page describes the parts of a finished simulator and the questions around one. This
-page is about the order of work: what to do on the first day, what to do next, and what a
-language model changes about each step.
+**To use it, give the whole page to your model.** Attach it, paste it, or put it in a
+project's instructions, then say what you want to build. The plain file is at
+`https://raw.githubusercontent.com/anselm/esimv1/main/docs/guides/building-a-simulation-from-scratch.md`. The section
+[For the language model](#for-the-language-model) tells the model how to behave with it.
 
-Where it comes from: about five weeks of building esimv1 (a small simulation engine and
-seven scenarios on it, from one river basin in Iowa to a city after an earthquake), and
-Anselm Hook's essay
+Two companions, each also a single file: [A simulation protocol](/docs/guides/simulation-protocol)
+states the same practices as numbered rules with four levels of conformance, for anyone
+who wants to say exactly what their simulation does and does not guarantee.
+[How to write your own digital twin](/docs/guides/writing-a-digital-twin) describes the
+parts of a finished simulator and the questions around one.
+
+The order of work follows Anselm Hook's essay
 [Creating your own bioregional simulation](https://anselm.substack.com/p/creating-your-own-bioregional-simulation)
-(1 December 2026), whose five steps are the spine of the method below. It is experienced
-opinion from one project. The page was drafted by a language model on Anselm's outline, and
-the last section says what it rests on.
+(1 December 2026), whose five steps are the spine of the method. The page was drafted by
+a language model on his outline. It is experienced opinion, and the last sections say
+what it rests on.
 
 ## The short version
 
-1. Decide who the simulation is for and what question it explores.
+1. Decide what the simulation is for, who it is for, and what question it explores.
 2. With the model, read what has been written about the system and list its parts: the
    actors, the forces, the stocks, the rules, and the sentences that connect them.
 3. Sort that list: by layer, by how each part would be represented, by whether a record
    of it exists, and by whether the question needs it.
-4. Build the smallest thing that runs from start to end: a clock, one or two parts, one
+4. Choose an approach, find the data, and build the smallest thing that runs from start to end: a clock, one or two parts, one
    output.
 5. Compare it with something that happened. Publish where it misses.
 6. Add parts one at a time, each checked alone before it is coupled.
@@ -51,6 +53,36 @@ the last section says what it rests on.
 A language model makes steps 2, 3, 4 and 6 fast. It does not make step 5 optional, and it
 makes step 5 matter more, because a model will produce plausible code and plausible
 numbers at a rate no person can check by reading.
+
+## Goals
+
+People build simulations of real places for different reasons, and the reason decides
+almost everything else. Name yours before choosing an approach.
+
+| goal | what it asks of the simulation |
+|---|---|
+| **Understand** how a system works | parts that can be removed and swapped, so that causes can be isolated; accuracy matters less than legibility |
+| **Rehearse** an event with the people who would live it | a recognisable place, speed, named choices, plain sentences; a session can run on a model that is rough |
+| **Decide** between options | the same run with and without each option, over many seeds, on several bottom lines; a stated error small enough for the decision |
+| **Anticipate** the near future | a model already checked on the past, live data, dated forecasts that are kept and scored |
+| **Hold to account** (journalism, oversight) | every number traceable to a source, a method someone else can rerun, and published limits |
+| **Teach** | a small model whose every rule can be read, and a way to break it |
+| **Persuade** | all of the above, or it is advocacy with a picture; say which it is |
+
+Whatever the goal, five properties are worth aiming at, because they are what let other
+people trust, reuse and correct the work. The [protocol](/docs/guides/simulation-protocol)
+states them as rules.
+
+- **Stated.** The question, the parts left out, and the standing of every number are
+  written down.
+- **Repeatable.** The same scenario and the same data give the same result, for anyone.
+- **Checkable.** It has been compared with something that happened, by code outside the
+  model, and the misses are published.
+- **Modular.** A part can be removed, replaced or reused without rewriting the others.
+- **Legible.** A person who was not there can find out what it did and why.
+
+One goal is out of reach and worth saying so: a faithful copy of the world. The useful
+aim is a model good enough for one question.
 
 ## What you are building
 
@@ -64,7 +96,7 @@ That separates it from three things that are easier to make and are often mistak
 - **A replay.** Recorded data played in order. Nothing in it computes.
 - **An article with numbers.** Figures copied from reports and arranged into a page. A
   language model produces this very readily when asked for a simulation, because the
-  reports are what it knows. In esimv1 the rule became: a number copied from a report is
+  reports are what it knows. A rule that helps: a number copied from a report is
   an input or a check, never the output.
 - **A picture.** A convincing three-dimensional scene with nothing behind it.
 
@@ -117,7 +149,7 @@ builder's typing shifts the balance toward people who know the place.
 There are other roles around these two: the person with knowledge of the subject (a
 hydrologist, a fire officer), the residents who are represented in the model, and whoever
 keeps the thing alive afterwards. They are sources and judges throughout, and the
-[companion guide](/docs/guides/writing-a-digital-twin) lists the questions to ask about
+companion page on digital twins lists the questions to ask about
 them.
 
 ## What the language model is for
@@ -143,7 +175,7 @@ In this work a language model does six jobs well.
 And it fails in ways that are specific and repeatable. We met every one of these.
 
 - **It recalls numbers and presents them as facts.** Parameter values, dates, thresholds
-  and coordinates come out of memory with full confidence. Some are right. In esimv1 every
+  and coordinates come out of memory with full confidence. Some are right. A pattern that works: every
   number carries one of three words: *checked* (read in the source, with the day),
   *recalled* (from memory, not yet checked) or *guess*. The word travels with the number
   to the page where a reader sees it.
@@ -165,28 +197,39 @@ And it fails in ways that are specific and repeatable. We met every one of these
 - **It forgets.** A new session knows nothing of the last one unless the project carries
   its own memory. See [Working habits](#working-habits).
 
-## Three routes
+## Approaches
 
-The essay lists three ways to model a system such as the allocation of a river's water.
-Choose before writing anything.
+There are several families of method. Most finished simulations mix two or three. Choose
+by the question and by what records exist. The tool names below are recalled from general
+knowledge of the field and were not checked for this page.
 
-1. **A GIS tool with data built in.** A commercial or open mapping system, used to
-   overlay layers and estimate effects downstream. Quickest to a map, weakest at change
-   over time and at "what if".
-2. **A simplified model of agents and forces**, built from collected data and written
-   rules, in code you own. This is the route this page describes and the one the essay
-   favours.
-3. **Brute force**: simulate the rain, the ground, the farms and the people at some coarse
-   resolution and let outcomes emerge. It is expensive to compute and to feed, and it is
-   closer to feasible each year.
+- **Tabletop exercise**. People around a map with cards, a facilitator and a clock; no computer. Good for rehearsal, finding what matters, a first inventory. Weak at repeatability, numbers. Tools: paper, a printed map.
+- **Map overlay**. Layers in a mapping system, intersected and summed. Good for exposure ("what is in the flood zone"), a first look. Weak at change over time, "what if". Tools: QGIS, ArcGIS, kepler.gl.
+- **Stocks and flows** (system dynamics). A few aggregate quantities and the rates between them. Good for a whole system in one page, feedback loops, long spans. Weak at place, differences between individuals. Tools: Vensim, Stella, Insight Maker, PySD, a spreadsheet.
+- **Fields on a grid**. A value in every cell, updated from its neighbours. Good for water, heat, fire, anything that spreads over ground. Weak at individual decisions. Tools: your own arrays; science codes for hydrology, fire, air.
+- **Agents**. Individuals, each with state and a rule. Good for choices, encounters, unequal outcomes. Weak at cost, run-to-run variation, checking behaviour. Tools: NetLogo, Mesa, Agents.jl, GAMA, MATSim for transport.
+- **Networks**. Nodes and links: roads, pipes, wires, rivers, trade. Good for reachability, bottlenecks, cascades of failure. Weak at what happens between the links. Tools: a graph library and a routing algorithm.
+- **Discrete events**. A queue of timed events; nothing happens between them. Good for logistics, service and repair, anything with schedules. Weak at continuous physics. Tools: SimPy, or a priority queue.
+- **A borrowed science code**. An established model of one subject, wrapped. Good for the part of the question that depends on real physics. Weak at coupling to anything else, set-up effort. Tools: SWMM and HEC-RAS (water), FARSITE (fire), DSSAT (crops), SUMO (traffic), Hazus (losses).
+- **A learned stand-in**. A statistical or machine-learned model trained on data or on a slow model's runs. Good for speed, where a slow code exists. Weak at explaining itself, conditions outside its training. Tools: any regression or network library.
+- **Brute force**. Everything at fine resolution, outcomes left to emerge. Good for the far end of the ambition. Weak at cost of computing and of data; hard to check. Tools: large custom codes.
 
-A fourth is to adopt an existing engine and write only your scenario. If one fits, use it.
-The [Digital Twins Wiki](https://digitaltwins.wiki) collects engines and data sources, and
-borrowing a tested hydrology or fire code leaves your effort for the question and the
-telling.
+The essay reduces the choice to three routes for a problem such as sharing out a river's
+water: a mapping tool with data built in, a simplified model of agents and forces in code
+you own, or brute force. It favours the second, and so does this page: a frame of
+stocks, fields, agents and networks, joined by messages, with a borrowed code or a
+cell-by-cell physical model where the question depends on it.
 
-Most projects end as a mixture: route 2 as the frame, a borrowed code or a cell-by-cell
-physical model where the question depends on it, and a map library for display.
+Three pieces of advice hold whichever you choose.
+
+- **Start with the cheapest approach that could answer the question.** A tabletop session
+  or a one-page stock-and-flow model often shows which parts deserve real modelling.
+- **Look for an existing engine or dataset before writing one.** The
+  [Digital Twins Wiki](https://digitaltwins.wiki) collects engines and data sources.
+  Borrowing a tested hydrology or fire code leaves your effort for the question and the
+  telling.
+- **Mix forms on purpose, and watch the seams.** A field of grass eaten by individual
+  deer has to lose exactly what the deer ate. Step 6 says how.
 
 ## Step 1. The question and the people
 
@@ -283,7 +326,7 @@ Ask the people represented.
 
 Sort the parts into layers, in the order of who reads whom. The essay's order is abiotic
 things first (irradiance, hydrography, weather, elevation), then built landscapes, then
-flora and fauna, then human impacts. esimv1 settled on a similar list with ten bands:
+flora and fauna, then human impacts. A finer version with ten bands, which one project settled on:
 
 1. sun
 2. ground (elevation, soil)
@@ -308,7 +351,7 @@ Reasons to bother:
   is wrong because the crop took up too little because the soil water was wrong.
 - **It is where reuse lives.** The essay speaks of a "reusable library of forces". Terrain,
   weather and roads are the same job in every place, so the second scenario costs far
-  less than the first. In esimv1 five fire scenarios in three regions share the same
+  less than the first. In one project five fire scenarios in three regions share the same
   ground, weather and fuel-moisture modules with one of two fire models on top.
 
 Put the built before the living. A building reads the ground and the weather and almost
@@ -320,37 +363,127 @@ Layers are a label for people. Nothing in the code needs to depend on them.
 
 ## Step 4. Data
 
-For each "must have" row, find the dataset. A great deal is public and free: global
-elevation, land cover, decades of hourly weather, river gauges, census grids, building
-outlines, road maps, satellite fire detections. A language model is good at naming
-candidates and reading their documentation, and unreliable about exact addresses and
-field names, so make it fetch a small piece and look at it.
+For each "must have" row of the inventory, find the dataset. A great deal is public and
+free. A language model is good at naming candidates and reading their documentation, and
+unreliable about exact addresses, field names and licence terms, so make it fetch a small
+piece and look at it.
 
-Practices that repaid the effort:
+### Two kinds of data
+
+- **Base layers** describe the place: terrain, soil, rivers, buildings, roads, people.
+  The model starts from them.
+- **The record** describes what happened: a fire's mapped edge each day, a gauge's flow,
+  inspected damage, an outage log. The model is judged against it.
+
+Keep them apart. The record never becomes an output, and a model must not read the record
+it is scored on.
+
+### Where to look, by layer
+
+The table names sources that are open to anyone. "Used" means the project behind this
+page fetched and read the source in 2026. "Recalled" means it is named from memory and
+neither its address nor its terms were checked for this page: confirm before relying on
+it. Coverage and terms change, and many of the best sources are national or local, so
+treat the list as a start for a search in your own country.
+
+| layer | source | what it gives | standing |
+|---|---|---|---|
+| ground | Copernicus DEM GLO-30 | land elevation, about 30 m, global, on an open cloud bucket | used |
+| ground | NOAA NCEI coastal elevation mosaics | land and sea floor joined, US coasts | used |
+| ground | USGS 3DEP | lidar elevation, 1 to 10 m, United States | recalled |
+| ground | GEBCO | sea-floor depth, global, coarse | recalled |
+| ground | SoilGrids (ISRIC); SSURGO (USDA) | soil properties, global at 250 m; detailed for the US | recalled |
+| water | USGS NWIS | river flow and level at gauges, daily and finer, US | used |
+| water | NHDPlus (US EPA and USGS) | mapped streams with flow direction and order, US | used |
+| water | HydroSHEDS and HydroBASINS | river networks and basins, global | recalled |
+| water | NOAA tides and currents | tide gauges and predictions, US | recalled |
+| water | state water-rights registers | who may take how much, and in what order; varies by state | recalled |
+| weather | ERA5 reanalysis (Copernicus) | hourly weather since 1940, global, about 25 km; also through Open-Meteo by point (free for non-commercial use only) | used |
+| weather | GHCN-Daily (NOAA) | daily station records, global | used |
+| weather | NOAA HRRR | hourly analysis at 3 km, contiguous US, on an open bucket | used |
+| weather | NASA POWER | daily surface weather from MERRA-2, global, about 50 km | used |
+| weather | GEFS ensemble (NOAA) | forecast members for the next days | used |
+| weather | ERA5 ocean waves | hourly wave height, period and direction | used |
+| climate | HadCRUT5, GISTEMP | global temperature record | used |
+| climate | Mauna Loa and ice-core CO2 (NOAA) | the carbon dioxide record | used |
+| climate | CMIP6 projections | modelled futures by scenario | recalled |
+| land cover | ESA WorldCover | 10 m classes, global, 2021 | used |
+| land cover | MODIS vegetation indices | greenness every 16 days at 500 m since 2000 | used |
+| land cover | Sentinel-2, Landsat | 10 to 30 m imagery, global, through open catalogues | recalled |
+| land cover | LANDFIRE | fuel models and vegetation, US | recalled |
+| land cover | local vegetation maps | fine classes and stand heights where a county made one | used |
+| built | OpenStreetMap | roads, buildings, bridges, names, global, uneven | used |
+| built | Microsoft building footprints | outlines with estimated heights for many regions | used |
+| built | Overture Maps | buildings, roads and places merged from several sources | recalled |
+| built | city and county open-data portals | parcels, building heights from lidar, street trees, utilities | used |
+| built | US National Bridge Inventory (FHWA) | every public bridge with age, type and condition | used |
+| built | Global Power Plant Database (WRI) | power stations, global | recalled |
+| people | WorldPop | people per cell, 100 m to 1 km, global | used |
+| people | UN World Population Prospects | population by country, past and projected | used |
+| people | national censuses (US Census ACS and TIGER) | households, age, income, by small area | recalled |
+| people | World Bank indicators | income, health, governance by country and year | used |
+| people | GHSL (EU JRC) | settlement and built-up area, global | recalled |
+| people | HHS emPOWER | counts of people who depend on powered medical devices, US | used |
+| living things | GBIF | species occurrence records, global | recalled |
+| living things | iNaturalist, eBird | sightings by volunteers; each has its own terms | recalled |
+| hazards and events | NIFC and WFIGS fire perimeters | mapped fire edges by day, US | used |
+| hazards and events | VIIRS and MODIS active fire | satellite detections, global | used |
+| hazards and events | CWFIS hotspots | detections over Canada | used |
+| hazards and events | USGS ShakeMap and scenario catalogue | ground shaking for past and scenario earthquakes | used |
+| hazards and events | state geological surveys | shaking, liquefaction and landslide layers for a scenario quake | used |
+| hazards and events | damage inspections after an event | which structures were destroyed (CAL FIRE's, for one fire) | used |
+| hazards and events | FEMA flood hazard layers | mapped flood zones, US | recalled |
+| hazards and events | EM-DAT | a global table of disasters and tolls; registration needed | recalled |
+| economy | Our World in Data | emissions, energy and many other long series, with sources | used |
+| economy | USDA NASS; FAOSTAT | crops by field and county; production by country | recalled |
+| economy | GTFS feeds | transit routes and timetables, city by city | recalled |
+
+Beyond datasets, read the documents: after-action reviews, agency loss studies, state
+resilience plans, engineering reports. They give the rules, the thresholds and the tolls
+that no dataset holds, and a published loss estimate is a record to compare against.
+
+### How open data is reached
+
+- **Open cloud buckets and catalogues.** Much satellite, terrain and weather data sits in
+  public buckets (AWS Open Data, Microsoft Planetary Computer) with a STAC catalogue for
+  search. Files are often cloud-optimised GeoTIFFs, which let a program read only the
+  window it needs by byte range, so a town's worth of a global file is a small download.
+  Weather grids in GRIB can be read the same way through their index files.
+- **Agency map services.** Many governments publish layers through ArcGIS services that
+  return features a page at a time, and through portals such as Socrata and CKAN.
+- **Query services.** OpenStreetMap is queried through Overpass. Its mirrors differ in
+  how current they are: one served a road map six months old with no sign of it.
+- **Point services.** Some APIs give a time series at one point, which is quick to use
+  and coarse. Read the terms: a free tier is often for non-commercial use only.
+- **Requests have limits.** Space them, retry politely, and identify the client
+  honestly.
+
+### Practices that repaid the effort
 
 - **Record the source of every file**: where from, which licence, which day, and a
   checksum of the bytes. A run should be able to say exactly what it read.
-- **Keep two kinds of data apart.** *Base layers* describe the place (terrain, buildings,
-  roads). *The record* describes what happened (the fire's mapped edge each day, the
-  gauge's flow, the inspected damage). The model starts from the first and is judged
-  against the second. The record never becomes an output.
-- **Cut small, dated pieces for your place.** A whole national dataset is too big to work
-  with, and an online service gives a different answer next month. We ended up with a
-  separate small data store: for each named place, a cut of each dataset with a date in
-  its address, never changed once made. Scenarios name those cuts. A map mirror once
-  served us a road network six months out of date with no sign of it, which only a dated
-  product makes visible.
+- **Cut small, dated pieces for your place, once.** A national dataset is too big to
+  work with, and an online service gives a different answer next month. The pattern that
+  worked: a small store beside the simulation holding, for each named place, a cut of
+  each dataset with its date in its address, never changed once made. Scenarios name
+  those cuts. A second scenario in the same place then starts with its data ready.
+- **Combine sources where one is not enough.** Building heights are the usual case:
+  outlines from one source, a surveyed height where a city has one, a tagged height where
+  a mapper wrote one, an estimate elsewhere, each height marked with where it came from.
 - **Fetch before the clock starts.** A run that downloads in the middle is slow and
   cannot be repeated.
-- **Agree on coordinates and units once.** Most silent errors are here. Our grid was once
-  laid exactly on the pixel edges of its source, one column in three came out empty, the
-  slope calculation read each gap as a cliff, and a fire ran along cliffs that do not
-  exist. Another reader took columns by position from a table whose columns were in
-  alphabetical order, and read the annual mean as September for days.
+- **Agree on coordinates and units once.** Most silent errors are here. A grid of ours
+  was once laid exactly on the pixel edges of its source, one column in three came out
+  empty, the slope calculation read each gap as a cliff, and a fire ran along cliffs that
+  do not exist. Another reader took columns by position from a table whose columns were
+  in alphabetical order, and read the annual mean as September for days.
 - **Check a reader against a second tool** the first time it is used, and look at the
   data as a picture before any model touches it.
-- **Read licences mechanically.** Some sources are free only for non-commercial use, and
-  some require attribution on every page that shows them.
+- **Read licences mechanically.** Note for each source whether it requires attribution,
+  forbids commercial use, or requires sharing alike, and carry that note to the page that
+  shows the data.
+- **Mind what the data exposes.** Layers that are harmless alone can identify a
+  household when combined.
 - **Where a record does not exist, say so.** Do not manufacture one.
 
 ## Step 5. The smallest thing that runs
@@ -362,8 +495,7 @@ compared with one gauge. It will fit badly. That is the baseline everything late
 measured against.
 
 The whole shape of an engine fits in sixty lines. This sketch is JavaScript and runs as
-written with Node; it is an illustration and is not esimv1's code. Its numbers are
-guesses.
+written with Node; it is an illustration, and its numbers are guesses.
 
 ```js
 // A whole simulator in miniature: a manifest, a clock, a bus, a ledger, seeded chance, two modules.
@@ -435,7 +567,7 @@ Everything a larger engine has is here in small:
 - **The log** is the run. Displays, scores and stories are all read from it afterwards.
 
 Choose the language by what you will need. JavaScript or Python is quickest to start and
-runs in a browser or a notebook. A compiled language (esimv1 uses Rust) is worth it when
+runs in a browser or a notebook. A compiled language such as Rust is worth it when
 there are large grids, millions of agents or thousands of repeated runs, and a language
 model writes it about as readily. Keep the scenario in a document either way, so that the
 loose, fast-changing part of the work is data.
@@ -452,7 +584,7 @@ Add modules from the inventory in layer order. For each:
 - **Every parameter named**, with a default, a source, and the word checked, recalled or
   guess.
 - **A description the module gives of itself**: what it reads, writes and leaves out. In
-  esimv1 every kind of module has one, a test compares the description with what the
+  the project behind this page every kind of module has one, a test compares the description with what the
   module really did in a run, and a scenario whose wiring does not match is refused before
   the clock starts. This self-description turned out to be what lets a language model
   assemble a scenario from parts correctly. A model given the list of descriptions and a
@@ -641,6 +773,28 @@ to be rewritten from the bottom up as the checks above them are added. Two modul
 describe the same thing differently can both stay: run both against the same record and
 let a reader compare.
 
+## A protocol, if you want one
+
+The habits in the steps above can be stated as rules, so that a builder can say exactly
+what their simulation guarantees and a reader can check. The companion page,
+[A simulation protocol](/docs/guides/simulation-protocol), does that. In brief it defines
+four levels, each including the one before:
+
+1. **Stated.** The question, the inventory with its omissions, the standing of every
+   number, and the known limits are written down. A tabletop exercise can meet this.
+2. **Repeatable.** The scenario is one complete document, all chance comes from one seed,
+   every input file is named with a checksum, and a run leaves a folder with its log.
+   The same document and data give the same log.
+3. **Checkable.** Each module describes what it reads and writes, the wiring is checked
+   before the clock starts, conserved quantities pass through accounts that must close,
+   and scores against a record are computed outside the model.
+4. **Exchangeable.** The scenario document has a canonical form and an identity, names
+   and units come from a shared vocabulary, and a module can be replaced by another
+   implementation without changing the rest.
+
+A first simulation should aim at level 2 and reach for level 3 as it grows. Level 1 costs
+an afternoon and is worth doing for any model at all.
+
 ## Working habits
 
 These are about how a person and a language model work together over weeks. They mattered
@@ -688,7 +842,8 @@ this way.
   the discovery step on the place and choose from the result.
 - Ask what sources they have. Ask whether a past event of the same kind exists to check
   against.
-- Ask which of the three routes they want, and whether an existing engine would serve.
+- Ask what the simulation is for (the goals table), and propose the cheapest approach
+  that could answer the question. Ask whether an existing engine would serve.
 
 **For a convener**, prefer changing an existing scenario or engine to writing one. Aim at
 a recognisable scene, a clock, a handful of named choices and plain sentences. Keep runs
@@ -758,27 +913,29 @@ seeded randomness, account books for conserved quantities, and a log.
 | 11 | named choices as variants; notes from a session |
 | 12 | the next pass |
 
-## What a month looked like
+## Where this comes from
 
-For scale, since "from scratch" can sound larger or smaller than it is. One person and a
-language model, in about five weeks, built: a kernel (clock, message bus, account books,
-seeded randomness, snapshots); sixty kinds of module; scenarios for a river
-basin in Iowa, the planet's carbon and people to 2100, two real wildfires and one
-imagined one, an eroding harbour shoreline, and a city in the year after an earthquake; a
-web viewer with maps, charts, a timeline and three-dimensional scenes; and a small store
-of dated data products for seven places. A typical scenario runs in two to ten seconds.
+The patterns and the mistakes cited here are from about five weeks of work in late 2026
+by one person and a language model on an open project,
+[esimv1](https://github.com/anselm/esimv1): a small kernel (clock, message bus, account
+books, seeded randomness), sixty kinds of module, and scenarios for a river basin, the
+planet's carbon and people to 2100, two real wildfires and one imagined one, an eroding
+harbour shoreline, and a city in the year after an earthquake, with a small store of
+dated data for seven places. A typical scenario there runs in two to ten seconds. That is
+the scale a person and a model can reach in a month.
 
-What that leaves out is most of the work worth doing. Many parameter tables are still
-recalled and unchecked. Several models miss their records by amounts their pages state.
-The human layers are thin. No session with a community has been run. The current list is
-on [Limits today](/docs/system/limits).
+It is also one project. Many of its parameter tables are still recalled and unchecked,
+several of its models miss their records by amounts its pages state, its human layers
+are thin, and no session with a community has been run on it. Nothing on this page
+depends on its code.
 
 ## What was left out
 
 This page does not cover data assimilation, models learned from data in place of written
 rules, performance and parallel computing, hosting and its cost, or accessibility of the
 display. It gives a session shape for conveners that has not been tried by its authors.
-It describes one project's habits, and other good projects work differently.
+It describes one project's habits, and other good projects work differently. Its data table
+leans toward the United States, because that is where the project's scenarios were.
 
 ## Further reading
 
@@ -786,18 +943,18 @@ It describes one project's habits, and other good projects work differently.
   [Creating your own bioregional simulation](https://anselm.substack.com/p/creating-your-own-bioregional-simulation),
   1 December 2026. The essay this page follows, worked on the allocation of the Colorado
   River's water.
-- [How to write your own digital twin](/docs/guides/writing-a-digital-twin), the companion
-  page: the parts of a simulator, the questions around one, and a shorter list for a
-  language model.
+- A simulation protocol, the companion page of rules and levels:
+  `https://raw.githubusercontent.com/anselm/esimv1/main/docs/guides/simulation-protocol.md`
+- How to write your own digital twin, the companion page on the parts of a simulator and
+  the questions around one: `https://raw.githubusercontent.com/anselm/esimv1/main/docs/guides/writing-a-digital-twin.md`
 - The [Digital Twins Wiki](https://digitaltwins.wiki): engines, data sources, notable
   twins and guides. It describes itself as pre-alpha.
-- In this documentation: [Honesty](/docs/system/honesty) for the rules on sources and
-  guesses, [Layers](/docs/system/layers), [Scoring and tearing](/docs/system/scoring-and-tearing),
-  [Telling a scenario](/docs/system/telling), [Evolution](/docs/system/evolution) for how
-  modules change against the record, and [Conversation](/docs/system/conversation) for a
-  model drafting scenarios.
-- The data store's own pages, at [data.earthlight.cloud](https://data.earthlight.cloud),
-  for an example of small dated cuts of public data by place.
+- The ODD protocol (Grimm and colleagues, 2006, updated 2010 and 2020) is the standard
+  way to describe an agent-based model in prose, and pattern-oriented modelling (Grimm
+  and Railsback) is the practice of checking a model against several observed patterns at
+  once. Both are recalled here and were not read for this page.
+- An example of small dated cuts of public data by place, with a catalogue:
+  [data.earthlight.cloud](https://data.earthlight.cloud).
 
 ## What this page has read
 
@@ -808,6 +965,8 @@ It describes one project's habits, and other good projects work differently.
   emergency volunteers playtesting an earthquake, are Anselm's, from the request for this
   page. Nothing was read about how such exercises are run, and the session shape in Step
   11 is a suggestion.
-- The examples of faults and findings are from esimv1's own development log and pages, as
-  they stood on that day.
-- Everything else is opinion from building this engine and cites no source.
+- The data table: rows marked "used" were fetched and read by the project named above,
+  according to its source catalogue, its data store and its record folders that day. Rows marked "recalled", and every tool name in the
+  approaches table, are from memory.
+- The examples of faults and findings are from that project's development log.
+- Everything else is opinion and cites no source.

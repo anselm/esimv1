@@ -13,7 +13,8 @@ the plain Markdown file is at `/docs/guides/writing-a-digital-twin.md`, and each
 can be read on its own.
 
 Its companion, [Building a simulation from scratch, with a language model](/docs/guides/building-a-simulation-from-scratch),
-gives the order of work from the first day. This page describes the parts.
+gives the order of work from the first day, and [A simulation protocol](/docs/guides/simulation-protocol)
+states the practices as rules. This page describes the parts.
 
 It is about how, not what or why. "Digital twin" is used loosely here for any running
 model of a real place or system that is tied to real data: a watershed, a fire, a city

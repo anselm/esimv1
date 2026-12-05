@@ -44,3 +44,29 @@ be visible in the docs as a resource for people to attach to their llm as a reso
   seven places) were read on the day.
 
 Not deployed. Until a deploy the page is readable on GitHub and at the raw address.
+
+## Later the same day: independent of the app, and a protocol
+
+Anselm: "Oh let's make this independent of this app . This is a general resource on data sources
+and approaches and goals. You can definitely cite patterns here but I want this to be something
+people can use from scratch. I think it may be worth formalizing a simulation protocol - I think we
+did start on one but it could be qualified better."
+
+- The guide is revision 2 and names no engine in its method. New sections: Goals (seven reasons to
+  build and what each asks; five properties to aim at), Approaches (ten families, from a tabletop
+  exercise to brute force, with the essay's three routes placed among them), and a longer data
+  step: base data against the record, a table of about fifty open sources by layer, each marked
+  "used" (it is in core's catalogue) or "recalled" (from memory, unchecked), how open data is
+  reached, and the practices. The project appears once, in "Where this comes from", as the source
+  of the patterns. Links to this site's system pages are gone; the companions are given by raw
+  address.
+- `docs/guides/simulation-protocol.md`, draft 0.1: numbered rules in four levels (Stated,
+  Repeatable, Checkable, Exchangeable), each with a test where one is possible, words for a
+  number's standing (checked, recalled, guess, fitted, derived) and origin (computed, arranged,
+  observed), a statement of conformance, and open questions. I read "qualified better" as: say
+  what each level requires and how to tell it is met. It generalises `core/docs/protocol-v0.md` and
+  RFC 0001, which stay as the engine's own; protocol-v0 links to it. Level 4 is taken from those
+  two. Levels 1 to 3, the standing and origin words and the conformance block are new here.
+- Not done: esimv1 has not been audited rule by rule against the protocol. RFC 0001 was read only
+  through its section 9. The two pages still live in this repository's `docs/guides`; a repository
+  or wiki home of their own is his call.
