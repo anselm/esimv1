@@ -1,0 +1,78 @@
+# A planet of objects: thinking about a global, game-like model
+
+16 December 2026. Written by Claude (Fable 5.2) in the esimv1 room, in answer to Anselm. Nothing is built.
+This entry records his ask and the proposal given back, so the next session starts from it.
+
+## What he asked
+
+> We have a bunch of simple simulations of narrow issues. I am thinking now of sometning more gamelike and more global.
+>
+> I am thinking of a macro-scale demo or model to simulate future ecological planetary system behavior - showing
+> system knock-on effects of human activity at a planetary level. There are some planetary effects (co2, built
+> landscapes) and there are bioregional phenomena such as cutting down mangrove swamps. The larger behaviors should
+> be modeled as well as smaller more local.
+
+He wants CO2 and ocean warming, perhaps clathrates and self-amplifying warming, a bottom line per region ("perhaps
+just temperature or some sense of animals dying"), and thousands of local stories whose value is the ripple outward
+from a human action, showing "how spending down natures machinery is more expensive than simply keeping it". His
+examples: warming and El Nino; Peru's anchovy going deeper, then the wildlife, the fishermen and the world economy;
+mangrove cutting; Amazon cutting, less rain, coffee, Brazil's hydropower. The stories could be written by hand or
+extracted from his article collections with an improved inhaler.
+
+His four concerns: (1) flat map or globe; (2) can people and corporations be shown, "objects floating in space above
+the ground connected by lines to the issues"; (3) "choose not to cut down a mangrove forest and play that scenario
+out"; (4) many small models, "probably not entirely coupled", or "a planet of objects" connected to each other,
+"less about accuracy but rather more mapping to a human intuition about relationships between discrete objects".
+
+## The proposal
+
+**Two tiers.** The planet is computed, and mostly exists: Earth 2100 already has emissions, carbon pools,
+temperature, tipping elements with coupling, heatwaves, wild cards and a score per country. It lacks an ocean with
+El Nino in it and any sea-surface temperature by place. The local stories are a second tier of objects.
+
+**A story is a card.** A card is a small file: a place, a few things (a mangrove stand, an anchovy stock, a fleet, a
+price), the actors who decide, links between things, the levers a player may pull, and which bottom lines it moves.
+A thing has a condition from 0 to 1 and, where a real unit is known, the unit. A link has one of a few forms
+(proportional, threshold, saturating, delayed), a strength, a delay, a standing (checked, recalled, guess) and a
+source sentence. One generic module runs every card.
+
+**Cards never know each other.** They couple only through shared things: the planet's temperature and sea level, an
+El Nino index, a commodity price, a country's score. That is the bus pattern the engine already has, and it is what
+lets the thousandth card be added without touching the others.
+
+**This is arranged, and says so.** A graph of guessed strengths is the thing `docs/system/honesty.md` warns about.
+The answer is the one already in use: every link carries its standing, and a link can be replaced by a computed
+module when one exists (thermocline depth for the anchovy, moisture recycling for the Amazon). The graph is the
+index of what the world does; the models fill it in over time.
+
+**The board.** A flat equal-area map, tilted, in three bands: the ground with places and ecosystems, the issues
+above them, the actors above those, with lines between. A globe hides half the chains that matter (Peru's fishmeal
+goes to feed in Asia and Norway, recalled). A second view lays the selected chain out left to right in time.
+
+**Actors.** Kinds of actor by default (shrimp-farm operators, the fishmeal trade, a fisheries ministry). A named
+company or person only where a cited source states the link, because an extraction from news will sometimes be wrong
+about who did what.
+
+**Play.** A lever is a parameter and a played choice is a variant, which the engine has. Play needs an answer in
+well under a second and the public site has no engine on it, so the likely shape is: the planet precomputed for a
+few emission paths, the cards run in the browser. Whether the card rules live in Rust, JavaScript or both is the
+main open engineering question.
+
+**The cost of spending against keeping.** A ledger per card of what the living system provided each year (storm
+protection, nursery habitat, rainfall, catch) beside the one-off gain from spending it.
+
+**Ingestion.** Write ten cards by hand first, because that is how the card format is found. Then the extractor's
+job is to propose cards in that format from articles, with the quoted sentence behind every link, merge duplicates,
+and leave promotion to a person. The inhaler belongs to another room; nothing here touches it.
+
+## Not checked
+
+Marine methane hydrates: recalled, that Armstrong McKay et al. 2022 did not list them among the core tipping
+elements and that assessments treat the release as slow. A literal runaway greenhouse is not expected at these
+forcings (recalled, IPCC AR6); what the model can show is amplifying feedback. Biodiversity baselines per region
+(Living Planet Index, Biodiversity Intactness Index, IUCN ranges) are recalled as candidates and not looked at.
+
+## Open, his to answer
+
+Whether this is a game with a player and a score, or an explainer that can be played. Whether real company names
+appear. Which four cards come first.
