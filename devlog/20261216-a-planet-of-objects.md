@@ -76,3 +76,21 @@ forcings (recalled, IPCC AR6); what the model can show is amplifying feedback. B
 
 Whether this is a game with a player and a score, or an explainer that can be played. Whether real company names
 appear. Which four cards come first.
+
+## Later the same day: a first catalogue from memory
+
+Anselm, by voice (the transcription was partly garbled): the inhaler "is not really necessary" yet, and "just from
+your own memory, think about typical, stereotypical examples that are good examples of human impacts at the macro
+scale with consequences and downstream repercussions. That's already good enough because the Claude's LLM memory is
+informed by the corpus of human text. So you can use that effectively as a kind of aggregation or search engine
+before we go and do real aggregation."
+
+Done: `core/data/events/human-impacts.toml`, 73 cards in eleven regions (five to nine each), each with a place, the
+action, kinds of actor, the chain outward, the shared things it would couple through, a lever and the bottom lines.
+Every row is recalled; no source was opened. Seven carry a note that the causal claim is disputed. Three are cards
+for keeping or repairing (Niger's regreening, the Loess Plateau, the ozone layer). The shared things named most
+often are temperature (16 cards), drought, river flow, migration, sea level, carbon, electricity, sea temperature,
+food price and El Nino, which is a first list of what the planet tier has to publish. No module reads the file.
+
+Two parts of his message were not understood and are not acted on: a sentence about forgoing "editability", and
+"divide them by 11 to each country". The catalogue is by region, not by country.
