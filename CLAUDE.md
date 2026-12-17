@@ -619,4 +619,9 @@ how to run it. Development runs on canada1; a read-only copy is deployed to esim
   Half Moon Bay kept their digests; the three cell-fire projects moved (newer road map, estimated building heights).
   A Palisades cell run takes about half a minute of simulation; `rerun.sh`-style loops over all twenty take ten minutes.
   Not migrated: record folders, API answers (weather, flow, indicators), rasters. Not deployed.
-
+- A planet of objects (2026-12-16, `devlog/20261216-a-planet-of-objects.md`; Anselm: "more gamelike and more global", then
+  "take a shot at building this. Let's use a globe"): `/world` (`web/src/lib/World.svelte`, rule in
+  `web/src/lib/world/sim.js`) draws the 73 cards of `core/data/events/human-impacts.toml` (written from memory, every row
+  recalled) on a globe with actors, levers and regional bottom lines. The planet tier is four Earth 2100 runs read into
+  `web/public/world/world.json` by `python3 web/scripts/world-build.py` (rerun after those runs or the cards change); the
+  card tier runs in the page by one arranged rule with guessed constants. It is a sketch and says so on the page.

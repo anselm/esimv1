@@ -9,6 +9,7 @@
   import DocView from './lib/DocView.svelte'
   import Kinds from './lib/Kinds.svelte'
   import Compare from './lib/Compare.svelte'
+  import World from './lib/World.svelte'
 </script>
 
 <main class="mx-auto max-w-6xl px-4 pb-16 pt-14 sm:px-6">
@@ -42,6 +43,8 @@
     {#key route.compare}
       <Compare path={route.compare} />
     {/key}
+  {:else if route.world}
+    <World />
   {:else if route.runs}
     <RunList />
   {:else}

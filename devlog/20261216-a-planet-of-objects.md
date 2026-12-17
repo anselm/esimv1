@@ -94,3 +94,36 @@ food price and El Nino, which is a first list of what the planet tier has to pub
 
 Two parts of his message were not understood and are not acted on: a sentence about forgoing "editability", and
 "divide them by 11 to each country". The catalogue is by region, not by country.
+
+## The same evening: a first build, at /world
+
+Anselm: "Okay, take a shot at building this. Let's use a globe. That sounds great. Go ahead."
+
+Built, on canada1 only (not deployed):
+
+- `web/src/lib/World.svelte`, route `/world`, linked from the front page. A globe with a pin for each of the 73
+  cards, the card's actors as points floating above it on lines, and, when a card is chosen, arcs to the cards it
+  shares a made thing with (a price, migration, carbon). A panel shows the chain with a bar per step, the lever, the
+  shared things, and with no card chosen two bottom lines for each of the eleven regions (living systems, people).
+  Year slider and play, four emission paths, a seed for the El Nino years. The address carries the whole state
+  (`?path=&y=&seed=&card=&pulled=id:year,...`).
+- `web/src/lib/world/sim.js`: the card rule, run in the page. Harm passes down a chain with a delay per step, heals
+  four times slower than it builds, and cards couple only through shared things. A pulled lever winds the action
+  down to a fifth over five years. A card whose lever is "Global emissions" has no local lever. Nineteen cards are
+  marked history and are not played. Every constant is a guess and the file says so at its head.
+- `web/scripts/world-build.py` writes `web/public/world/world.json` from the cards file and from four runs of Earth
+  2100 (zero-by-2050, falling, held, growing): yearly warming, carbon dioxide and the central tipping crossings. So
+  the planet tier is the engine's output; rerun the script when those runs or the cards change.
+
+Seen in screenshots at desktop light, desktop dark and phone widths, with a card chosen and a lever pulled.
+
+What is weak, plainly:
+
+- The regions come out nearly alike (25 to 35 of 100 on the growing path in 2080) because one rule with the same
+  constants drives every card. The bottom lines will not tell regions apart until cards carry their own strengths.
+- The engine's runs cross four tipping thresholds in 2019 because the model runs warm (+1.72 in 2025); the page
+  repeats that without comment.
+- Sea level, drought, storms and El Nino are stand-ins computed in the page from the warming and a seed.
+- Cards that share a common thing such as carbon draw ten or more arcs.
+- Nothing was clicked by hand in a real browser: the pin picking, the play button and the lever button were not
+  exercised, only loaded by address.
