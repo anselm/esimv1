@@ -33,7 +33,7 @@ function read() {
     else if (top === 'kinds') r.kinds = true
     else if (top === 'all') r.all = true
     else if (top === 'world') r.world = true
-    else if (top === 'bioregions') r.bioregions = true
+    else if (top === 'bioregions') { history.replaceState(null, '', '/anselm/world-in-bioregions/base'); r.project = 'anselm/world-in-bioregions'; r.run = 'base' }   // the old page; the globe is in the run's page now
     else if (top === 'docs') { if (rest.length) r.doc = rest.join('/'); else r.docs = true }
   } else if (parts.length === 1) {
     r.area = parts[0]

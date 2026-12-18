@@ -2806,7 +2806,7 @@
         "end": 10413792000,
         "events": 13652,
         "id": "base",
-        "made": 1797583055,
+        "made": 1797585136,
         "name": "w2-regions",
         "seed": 1,
         "set": {},
@@ -2820,7 +2820,7 @@
         "end": 10413792000,
         "events": 13674,
         "id": "borders-closed-2030",
-        "made": 1797583060,
+        "made": 1797585141,
         "name": "w2-regions",
         "seed": 1,
         "set": {
@@ -2832,11 +2832,63 @@
       },
       {
         "all_ledgers_closed": true,
+        "digest": "81855c40acd8d4bb",
+        "end": 10413792000,
+        "events": 13647,
+        "id": "fit-twice",
+        "made": 1797587503,
+        "name": "w2-regions",
+        "seed": 1,
+        "set": {
+          "farms.yield_a": "0.4966",
+          "people.birth_k": "0.007918",
+          "people.death_a": "1.621",
+          "people.health_spread": "0.2584",
+          "people.life_factor": "0.9866",
+          "pollution.from_farming": "0.000005",
+          "pollution.from_industry": "0.0002",
+          "resources.initial": "2000000000000.0",
+          "states.catch_up": "0.003226",
+          "states.income_exp": "1.434",
+          "states.life_industrial": "16.45"
+        },
+        "start": -2208988800,
+        "variant": "fit-twice",
+        "verdict": "holds"
+      },
+      {
+        "all_ledgers_closed": true,
+        "digest": "07205c9842186624",
+        "end": 10413792000,
+        "events": 13672,
+        "id": "fit-world3",
+        "made": 1797587504,
+        "name": "w2-regions",
+        "seed": 1,
+        "set": {
+          "farms.yield_a": "0.2197",
+          "people.birth_k": "0.006369",
+          "people.death_a": "1.32",
+          "people.health_spread": "0.56",
+          "people.life_factor": "1.043",
+          "pollution.from_farming": "0.00001492",
+          "pollution.from_industry": "0.0005706",
+          "resources.initial": "1000000000000.0",
+          "states.catch_up": "0.005939",
+          "states.income_exp": "1.241",
+          "states.life_industrial": "12.59"
+        },
+        "start": -2208988800,
+        "variant": "fit-world3",
+        "verdict": "holds"
+      },
+      {
+        "all_ledgers_closed": true,
         "digest": "f010e8192145a227",
         "end": 10413792000,
         "events": 13654,
         "id": "half-protected-2030",
-        "made": 1797583064,
+        "made": 1797585144,
         "name": "w2-regions",
         "seed": 1,
         "set": {
@@ -2853,7 +2905,7 @@
         "end": 10413792000,
         "events": 13655,
         "id": "pollution-as-world3",
-        "made": 1797583059,
+        "made": 1797585140,
         "name": "w2-regions",
         "seed": 1,
         "set": {
@@ -2870,7 +2922,7 @@
         "end": 10413792000,
         "events": 13652,
         "id": "resources-as-world3",
-        "made": 1797583057,
+        "made": 1797585137,
         "name": "w2-regions",
         "seed": 1,
         "set": {
@@ -2886,7 +2938,7 @@
         "end": 10413792000,
         "events": 13648,
         "id": "resources-double",
-        "made": 1797583058,
+        "made": 1797585138,
         "name": "w2-regions",
         "seed": 1,
         "set": {
@@ -2902,7 +2954,7 @@
         "end": 10413792000,
         "events": 13638,
         "id": "substitute-cheap-2040",
-        "made": 1797583062,
+        "made": 1797585142,
         "name": "w2-regions",
         "seed": 1,
         "set": {
@@ -2920,7 +2972,7 @@
         "end": 10413792000,
         "events": 13638,
         "id": "substitute-costly-2040",
-        "made": 1797583063,
+        "made": 1797585143,
         "name": "w2-regions",
         "seed": 1,
         "set": {
@@ -2937,21 +2989,55 @@
     "variant": [
       {
         "name": "base",
-        "title": "As fitted to the record: resources ten times World3's, pollution that harms little"
+        "title": "Best fit to the record: ten times the resource stock World3 assumed"
+      },
+      {
+        "name": "fit-twice",
+        "set": {
+          "farms.yield_a": 0.4966,
+          "people.birth_k": 0.007918,
+          "people.death_a": 1.621,
+          "people.health_spread": 0.2584,
+          "people.life_factor": 0.9866,
+          "pollution.from_farming": 5e-6,
+          "pollution.from_industry": 0.0002,
+          "resources.initial": 2000000000000.0,
+          "states.catch_up": 0.003226,
+          "states.income_exp": 1.434,
+          "states.life_industrial": 16.45
+        },
+        "title": "Second-best fit to the record: twice the resource stock World3 assumed, its other constants fitted again"
+      },
+      {
+        "name": "fit-world3",
+        "set": {
+          "farms.yield_a": 0.2197,
+          "people.birth_k": 0.006369,
+          "people.death_a": 1.32,
+          "people.health_spread": 0.56,
+          "people.life_factor": 1.043,
+          "pollution.from_farming": 0.00001492,
+          "pollution.from_industry": 0.0005706,
+          "resources.initial": 1000000000000.0,
+          "states.catch_up": 0.005939,
+          "states.income_exp": 1.241,
+          "states.life_industrial": 12.59
+        },
+        "title": "Third fit to the record: the resource stock World3 assumed, its other constants fitted again"
       },
       {
         "name": "resources-as-world3",
         "set": {
           "resources.initial": 1000000000000.0
         },
-        "title": "Resources as World3 has them, a tenth as much"
+        "title": "The best fit with only its resource stock cut to what World3 assumed"
       },
       {
         "name": "resources-double",
         "set": {
           "resources.initial": 2000000000000.0
         },
-        "title": "Resources at twice World3's, a fifth as much"
+        "title": "The best fit with only its resource stock cut to twice what World3 assumed"
       },
       {
         "name": "pollution-as-world3",

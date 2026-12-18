@@ -73,3 +73,20 @@ Governments that fail. Migration. Trade in anything but food. A guided walk for 
 
 `cargo test` and `esim regress` pass. All runs close their ledgers. `/bioregions` (desktop light, dark) and `/world`
 (desktop light) were looked at by screenshot. Tapping the globe and play were not exercised by hand.
+
+## Later the same day: one globe, three fits
+
+Anselm, reading the pages: the globe should be in the run page, not behind a link; `/world` and `/bioregions` should
+reduce to one; the colours all turn together ("are they modeled as a single phenomena?"); the colour should be the
+bioregion's health, not the people's; "we didn't just stretch out the crash did we?"; the pins were nice.
+
+- The globe is the viewer's `Bioregions.svelte`, tag `<esim-bioregions>`, in the project's run page under the year
+  bar. `/bioregions` now lands on `/anselm/world-in-bioregions/base`. `/world` stays as the cards' own page.
+- The globe carries the 73 cards as pins (a switch); a pin opens the case and links to its chain on `/world`.
+- Its default colour is land left unfarmed, the one thing the model computes per bioregion. Years of life are a
+  second choice. The decline is one phenomenon here because every state buys from one world resource stock.
+- The crash was not stretched. The base is the fit with ten times World3's stock and peaks in 2136. The two other
+  fits are now runs with their own constants: `fit-twice` peaks at 5.8 billion in 2026, `fit-world3` at 8.2 billion
+  in 2070 (and has 6.9 billion in 2020, nearer the count than the base). The record cannot choose between them;
+  the README now says so first.
+- `/anselm` lists 100 projects a page. Next, by his reading: resources held by states, climate on a bioregion's land.

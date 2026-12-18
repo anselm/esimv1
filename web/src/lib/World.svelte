@@ -274,7 +274,7 @@
 <a use:link={{}} class="floating left-3 top-3 hover:text-brand">← esim</a>
 
 <h1 class="text-xl font-medium">A planet of objects</h1>
-<p class="mt-1 max-w-3xl text-sm muted">Each pin is something people do to a living system, with the people involved floating above it and the consequences running down a chain. The warming is the simulator's own, on four assumptions about emissions. The cards are a sketch: {world?.cards.length ?? ''} cases written from memory and moved by one simple rule, so the numbers show the shape of an argument and are not estimates. Choose a pin, pull its lever, and play the years. The faint teal lines on the land are bioregions and the grey lines are states: <a class="text-brand hover:underline" href="/bioregions">see the world by bioregion</a>.</p>
+<p class="mt-1 max-w-3xl text-sm muted">Each pin is something people do to a living system, with the people involved floating above it and the consequences running down a chain. The warming is the simulator's own, on four assumptions about emissions. The cards are a sketch: {world?.cards.length ?? ''} cases written from memory and moved by one simple rule, so the numbers show the shape of an argument and are not estimates. Choose a pin, pull its lever, and play the years. The faint teal lines on the land are bioregions and the grey lines are states: <a class="text-brand hover:underline" href="/anselm/world-in-bioregions/base">see the world by bioregion</a>.</p>
 
 {#if error}<p class="mt-6 text-sm text-leak">{error}</p>{/if}
 

@@ -645,4 +645,5 @@ how to run it. Development runs on canada1; a read-only copy is deployed to esim
   scratch venv's numpy, scipy and Pillow and the GDAL rasters; the session scratchpad that held them is not durable.
   `/world` reads Earth 2100 runs named `<path>-2300`. The entry above about 227 own-rule bioregions and an arranged
   sharing rule is superseded: the page reads the engine's run.
-
+  Later that day: the globe is `viewer/src/Bioregions.svelte` (tag `<esim-bioregions>`, with the cards as pins), `/bioregions`
+  lands on the base run's page, and variants `fit-twice` and `fit-world3` are the other two fits (peaks 2026 and 2070 against 2136).

@@ -18,7 +18,7 @@
   import Pager from './Pager.svelte'
   import HeroGlobe from './HeroGlobe.svelte'
   let page = $state(0)
-  const SIZE = 10
+  const SIZE = 10, PROJECTS = 100   // workspaces to a page, and projects to a page of one workspace
 
   let projects = $state(null)
   let error = $state(null)
@@ -118,7 +118,6 @@
       <a use:link={{ doc: 'system/overview' }} class="rounded-[3px] border border-neutral-300 bg-white/70 px-4 py-2 hover:border-brand dark:border-neutral-700 dark:bg-neutral-950/70">How it works</a>
       <a use:link={{ kinds: true }} class="rounded-[3px] border border-neutral-300 bg-white/70 px-4 py-2 hover:border-brand dark:border-neutral-700 dark:bg-neutral-950/70">The {kindCount || ''} module kinds</a>
       <a use:link={{ world: true }} class="rounded-[3px] border border-neutral-300 bg-white/70 px-4 py-2 hover:border-brand dark:border-neutral-700 dark:bg-neutral-950/70">A planet of objects, a sketch</a>
-      <a use:link={{ bioregions: true }} class="rounded-[3px] border border-neutral-300 bg-white/70 px-4 py-2 hover:border-brand dark:border-neutral-700 dark:bg-neutral-950/70">The land in bioregions, a sketch</a>
     </div>
     {#if places.length}<p class="mt-5 text-xs muted">The dots on the globe are the places these scenarios model. Earth image: NASA Blue Marble.</p>{/if}
   </section>
@@ -174,7 +173,7 @@
     <section class="mb-10">
       <div class="label mb-2">{area} · {list.length} {list.length === 1 ? 'project' : 'projects'}</div>
       <ul class="divide-y divide-neutral-200 dark:divide-neutral-800">
-        {#each (area ? list.slice(page * SIZE, page * SIZE + SIZE) : list) as p (p.path)}
+        {#each (area ? list.slice(page * PROJECTS, page * PROJECTS + PROJECTS) : list) as p (p.path)}
           {@const last = latest(p)}
           <li>
             <a use:link={{ project: p.path }} class="block py-3 -mx-2 px-2 rounded-[3px] hover:bg-brand-soft/40">
@@ -199,7 +198,7 @@
           </li>
         {/each}
       </ul>
-      {#if area}<Pager total={list.length} size={SIZE} bind:page label="projects" />{/if}
+      {#if area}<Pager total={list.length} size={PROJECTS} bind:page label="projects" />{/if}
     </section>
   {/each}
 {/if}

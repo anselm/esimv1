@@ -53,11 +53,24 @@ table 2100 regions.people=people regions.life_expectancy=life regions.people_sho
 table 2200 regions.people=people regions.life_expectancy=life regions.people_short_of_food=short_of_food limits.resources_left=resources
 ```
 
-- **Base** (resources ten times World3's). People rise to 9.9 billion in 2136. Then the resource stock runs low,
-  industry shrinks, and by 2299 there are 4.4 billion people with lives of 29 years. The decline the 1972 book put
-  in this century arrives in the next one.
-- **Resources as World3 has them**, with the base's other constants: the decline is already under way by 2020, which
-  the record contradicts. People peak at 4.8 billion.
+The first three runs are three fits to the same record. Each assumes a different resource stock and has its other
+constants fitted again. They follow the record to 2020 about equally well and then part by more than a century:
+
+- **Ten times the stock World3 assumed** (the best fit, by a small margin). People rise to 9.9 billion in 2136. Then
+  the stock runs low, industry shrinks, and by 2299 there are 4.4 billion people with lives of 29 years.
+- **Twice World3's stock** (the second fit, nearly as close). People peak at 5.8 billion in 2026. By 2100 there
+  are 5.1 billion with lives of 36 years.
+- **World3's own stock** (the third fit, a fifth worse). People peak at 8.2 billion in 2070. By 2100 there are
+  6.7 billion with lives of 30 years. In 2020 it has 6.9 billion people, the closest of the three to the 7.9 counted.
+
+So the record to 2020 cannot tell a decline that begins this decade from one that begins next century. The crisis
+was not moved later by running the model for longer. It is late in the first run because that fit has ten times
+the resources, and whether the world does is the open question.
+
+The remaining runs change one thing in the first:
+
+- **Its resource stock alone cut** to World3's or to twice that, other constants unchanged: the decline is under way
+  before 2020, which the record contradicts.
 - **A substitute for the resource stock from 2040**, cheap or costly: no decline by 2300. People reach 16 billion
   and lives shorten slowly to 65 years as land runs out.
 - **No food crosses a border from 2030**: little changes while there is plenty, and in the decline 2 billion people
