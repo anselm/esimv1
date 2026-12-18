@@ -348,6 +348,8 @@
   {
     "area": "anselm",
     "by": "anselm, via claude 2026-12-17",
+    "cover": "cover.png",
+    "cover_caption": "Two charts from the standard run's page, 2026-12-18: people and life expectancy in the model beside what happened.",
     "created": "2026-12-17",
     "description": "The world as one place, 1900 to 2100, in five parts that feed each other: people, industry, farmland, a finite stock of resources and a pollution that lingers. An analogue of World3, the model behind The Limits to Growth (1972), fitted to reproduce its standard run and then run beside what actually happened. The variants change one contested assumption at a time: how much there is in the ground, whether a substitute arrives and what it costs, how clean and efficient industry gets. Each is an assumption, never a forecast.",
     "engine": "0.4.0",
@@ -2780,10 +2782,12 @@
   {
     "area": "anselm",
     "by": "anselm, via claude 2026-12-18",
+    "cover": "cover.png",
+    "cover_caption": "The globe page, 2026-12-18: bioregions coloured by years of life in 2150 in the base run, their edges as strong lines and states as faint ones.",
     "created": "2026-12-18",
     "description": "The world from 1900 to 2300 as 206 states and 185 bioregions. People live and farm in the pieces where the two overlap; states hold industry and trade food across their borders; bioregions hold the land. Fitted to each state's recorded people and life expectancy to 2020, then run on. The variants change one contested assumption at a time.",
     "engine": "0.4.0",
-    "featured": false,
+    "featured": true,
     "kinds": [
       "limits.resources",
       "regions.states",
