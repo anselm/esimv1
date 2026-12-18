@@ -266,6 +266,15 @@ if len(sys.argv) > 2:
     with open(rec / 'pieces.csv', 'w') as f:
         f.write('bioregion,state,people_2020,area_km2,farmable_ha\n')
         for p in pieces: f.write(f'{p[0]},{p[1]},{p[2]:.0f},{p[3]:.0f},{p[4]:.0f}\n')
+    # each collected case (core/data/events/human-impacts.toml) in the bioregion its point falls in, or the nearest land
+    # within 300 km for a case at sea; farther than that it is in no bioregion and regions.nature does not play it
+    import tomllib as _toml
+    with open(rec / 'cases.csv', 'w') as f:
+        f.write('id,bioregion,km_to_land\n')
+        for c in _toml.load(open(root / 'core/data/events/human-impacts.toml', 'rb'))['card']:
+            r_ = min(H - 1, int((90 - c['at'][0]) / 180 * H)); c_ = min(W - 1, int((c['at'][1] + 180) / 360 * W))
+            km = float(dist[r_, c_]) * 11.1; g_ = int(gmap[iy[r_, c_], ix[r_, c_]])
+            f.write(f"{c['id']},{g_ if km <= 300 else ''},{km:.0f}\n")
     with open(rec / 'bioregions.csv', 'w') as f:
         f.write('id,name,realm,biome,area_km2,lat,lon\n')
         for r in regions: f.write(f"{r['id']},\"{r['name']}\",{r['realm']},\"{r['biome']}\",{r['area_km2']},{r['at'][0]},{r['at'][1]}\n")
@@ -298,11 +307,19 @@ if (proj / 'project.toml').exists():
         for full, short in (('regions.people', 'people'), ('regions.life_expectancy', 'life'), ('regions.food_per_person', 'food'), ('regions.people_short_of_food', 'short'), ('regions.cropland', 'cropland'), ('limits.resources_left', 'resources'), ('limits.pollution_index', 'pollution'), ('regions.food_traded_share', 'traded')):
             by_year = {year(p[0]): p[1] for p in series[full]['points']}
             world[short] = [float(f'{max(by_year.get(y, 0), 0):.4g}') for y in range(1900, 2300)]
-        steps, said, states = {}, [], None
+        steps, said, states, cases = {}, [], None, {}
         for line in open(f / 'log.jsonl'):
-            if '"regions.l' not in line and '"limits.crossing"' not in line: continue
+            if '"regions.l' not in line and '"regions.nature"' not in line and '"regions.cases"' not in line and '.crossing"' not in line: continue
             e = json.loads(line); d = e['data']
-            if e['topic'] == 'limits.crossing': said.append([d['year'], d['sentence']]); continue
+            if e['topic'] not in ('limits.crossing', 'nature.crossing', 'regions.cases', 'regions.nature', 'regions.land', 'regions.living'): continue
+            if e['topic'] in ('limits.crossing', 'nature.crossing'): said.append([d['year'], d['sentence']]); continue
+            if e['topic'] == 'regions.cases': cases = {c['id']: c for c in d['cases']}; continue
+            if e['topic'] == 'regions.nature' and d['year'] % 5 == 0:
+                row = steps.setdefault(d['year'], {})
+                row['health'] = dict(zip(d['bioregion'], d['health'])); row['running'] = set(d['running'])
+                for k_ in ('soil', 'water', 'forest', 'sea', 'wildlife', 'clean'): row[k_] = dict(zip(d['bioregion'], d[k_]))
+                continue
+            if e['topic'] == 'regions.nature': continue
             if d['year'] % 5: continue
             for k_, v_ in d.items():
                 if isinstance(v_, list): d[k_] = [0 if x is None else x for x in v_]      # a vanishing number is written as null
@@ -311,13 +328,18 @@ if (proj / 'project.toml').exists():
                 row.update(people=dict(zip(d['bioregion'], d['people'])), life=dict(zip(d['bioregion'], d['life_expectancy'])), food=dict(zip(d['bioregion'], d['food_per_person'])))
                 row['states'] = dict(zip(d['state'], zip(d['state_people'], d['state_life_expectancy'])))
             else: row.update(crop=dict(zip(d['bioregion'], d['cropland_ha'])), left=dict(zip(d['bioregion'], d['convertible_ha'])), farmable=dict(zip(d['bioregion'], d['farmable_ha'])))
-        years = sorted(steps); ids = [r['id'] for r in regions]
+        years = sorted(y for y in steps if 'people' in steps[y]); ids = [r['id'] for r in regions]; said.sort(key=lambda s: s[0])
         out_run = {'id': v['name'], 'title': v.get('title', v['name']), 'run': f"/anselm/world-in-bioregions/{v['name']}", 'first': 1900, 'years': years, 'ids': ids, 'world': world, 'said': said,
                    'people': [[round(steps[y]['people'].get(i, 0)) for i in ids] for y in years],
                    'life': [[round(steps[y]['life'].get(i, 0), 1) for i in ids] for y in years],
                    'food': [[round(steps[y]['food'].get(i, 0)) for i in ids] for y in years],
                    'crop': [[round(min(1, steps[y]['crop'].get(i, 0) / max(area_ha[i], 1)), 3) for i in ids] for y in years],
                    'left': [[round(steps[y]['left'].get(i, 0) / max(steps[y]['farmable'].get(i, 0), 1), 3) if steps[y]['farmable'].get(i, 0) > 0 else None for i in ids] for y in years]}
+        if years and 'health' in steps[years[0]]:
+            out_run['health'] = [[round(steps[y]['health'].get(i, 1), 3) for i in ids] for y in years]
+            # each case this run plays: where, what it draws on, and that stock's level in its bioregion at every step
+            out_run['cases'] = {k: {'bioregion': c['bioregion'], 'stock': c['stock'], 'from': c['from'], 'years': c['years'], 'loss': c['loss'], 'lever_at': c['lever_at'] if c['lever_at'] < 3000 else None,
+                                    'level': [round(steps[y][c['stock']].get(c['bioregion'], 1), 3) for y in years], 'running': [1 if k in steps[y]['running'] else 0 for y in years]} for k, c in cases.items()}
         json.dump(out_run, open(out / f"places-{v['name']}.json", 'w'), separators=(',', ':'))
         index.append({'id': v['name'], 'title': out_run['title'], 'run': out_run['run']})
         if v['name'] == 'base':        # how the base run stands against each state's record in 2020, for the page and the README

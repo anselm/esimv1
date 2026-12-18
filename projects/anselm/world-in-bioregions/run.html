@@ -1,7 +1,7 @@
 <!-- The page for one run of this project: HTML, with the site's views placed by tag (docs/system/pages).
      It serves every variant, so the words say what to look at and the numbers come from the run. -->
 
-<p class="nb-lede">The world from 1900 to 2300 as 206 states and 185 bioregions. People live and farm in the pieces where the two overlap. States hold industry and health services and trade food across their borders. Bioregions hold the land. Drag the bar through the years; the sentences say what has happened so far.</p>
+<p class="nb-lede">The world from 1900 to 2300 as 206 states and 185 bioregions. People live and farm in the pieces where the two overlap. The pins are 73 things people did or are doing to living systems; the model plays 58 of them on the bioregion each falls in. States hold industry and health services and trade food across their borders. Bioregions hold the land. Drag the bar through the years; the sentences say what has happened so far.</p>
 
 <div class="nb-counters">
   <esim-counter series="regions.people" label="people"></esim-counter>
@@ -24,6 +24,16 @@
   <esim-chart series="regions.life_expectancy" against="record.life_expectancy" against-label="what happened" title="years of life, average"></esim-chart>
   <esim-chart series="regions.life_expectancy_richest_tenth" against="regions.life_expectancy_poorest_tenth" against-label="the poorest tenth" title="years of life, the richest tenth of people"></esim-chart>
   <esim-chart series="regions.people_short_of_food" title="people living where food is under the need"></esim-chart>
+</div>
+</section>
+
+<section title="The health of the land">
+<p>Each bioregion has six living stocks: soil, water, forest, the life of its seas and rivers, wildlife, and freedom from poison. A pin's case draws one of them down from its start until it has run its course. Its start, length and size are guesses made from memory. Lost soil and water lower the harvest there. A bioregion with no pin is undamaged in the model, which is not the same as being well.</p>
+<div class="nb-cols">
+  <esim-chart series="nature.health" optional title="health of the land, average over the land (1 is intact)"></esim-chart>
+  <esim-chart series="nature.health_where_people_live" optional title="the same, weighted by where people live"></esim-chart>
+  <esim-chart series="nature.cases_running" optional title="cases under way"></esim-chart>
+  <esim-chart series="nature.harvest_lost_share" optional title="share of the harvest lost to worn soil and lost water"></esim-chart>
 </div>
 </section>
 
@@ -52,6 +62,7 @@
   <li>The forms are those of World3, the 1972 world model, written from memory and applied to each state. Eleven constants were fitted to the record of 1905 to 2020.</li>
   <li>In 2020 the base run has 6.4 billion people where 7.9 billion were counted. One number of people per state, with no ages, cannot keep up with a young population. Its years of life are right on average and 6 years off for the average person, state by state.</li>
   <li>The record does not settle how much there is in the ground. World3's stock fits it a fifth worse than ten times as much, and the two part after 2020.</li>
+  <li>The pins' cases are written from memory, and when each starts, how long it runs and how much it takes are guesses. Fifteen are not played: thirteen are driven by warming, which this model lacks. Forest, fisheries, wildlife and poison change the health figure and nothing else.</li>
   <li>Nobody migrates. Only food is traded. There is no climate, no money and no government that can fail. Inside a state everyone shares its food and its death rate.</li>
   <li>Where a state's cropland lies among its bioregions is a proxy, not a map.</li>
 </ul>

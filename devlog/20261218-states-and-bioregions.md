@@ -90,3 +90,23 @@ bioregion's health, not the people's; "we didn't just stretch out the crash did 
   in 2070 (and has 6.9 billion in 2020, nearer the count than the base). The record cannot choose between them;
   the README now says so first.
 - `/anselm` lists 100 projects a page. Next, by his reading: resources held by states, climate on a bioregion's land.
+
+## Night: the pins wired in
+
+Anselm: "lets try do our best to wire the pins in. you may have to do some thinking here. do you need more
+fundamental gis data?" and "push live when done".
+
+- `regions.nature` (`core/crates/modules/src/nature.rs`): six stocks per bioregion from 0 to 1 (soil, water, forest,
+  sea, wildlife, clean). Each card of `human-impacts.toml` now has `mechanism`, `from`, `years`, `loss`, all guessed
+  from memory in one sitting. The build script places each card in the bioregion under its point (`cases.csv`).
+  58 are played; 13 are driven by warming, one is a policy shock, one acts elsewhere, and two of the 58 placed at sea
+  fall back to the nearest land within 300 km.
+- Feedback: `regions.farms` scales a state's harvest by soil·(1 − 0.4·water lost) over its cropland. The other four
+  stocks move the health figure only. Health is half the worst of seven figures and half their mean, an arrangement.
+- Base run with the cases: 6.34 billion in 2020 against 6.45 without, 4 percent of the harvest lost, health 0.86
+  against 0.92. Variants `no-cases` and `levers-2030`. The fit was not redone with the cases in.
+- The globe colours by health and the pins by their state in the run (not begun, under way, run its course,
+  stopped or mending, not played). A pin's panel shows its stock in its bioregion over the run.
+- GIS: not needed for this pass, needed for the next. Without maps of water, forest cover, soils and catches there
+  is no general rule, so a bioregion with no card is undamaged. Candidates, none fetched: a land-cover map (MODIS
+  or ESA), a runoff and aquifer-stress map (WRI Aqueduct), SoilGrids, Sea Around Us catches, and a cropland map.

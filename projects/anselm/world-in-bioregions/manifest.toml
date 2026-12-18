@@ -15,6 +15,14 @@ dt_years = 0.5
 initial = 10000000000000
 
 [[module]]
+name = "nature"
+kind = "regions.nature"
+
+[module.params]
+dt_years = 0.5
+folder = "bioregions"
+
+[[module]]
 name = "states"
 kind = "regions.states"
 

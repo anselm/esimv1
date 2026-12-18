@@ -93,3 +93,15 @@ title = "From 2030 half of the land that could still be converted is set aside"
 [variant.set]
 "farms.protect_from" = 2030
 "farms.protect_share" = 0.5
+
+[[variant]]
+name = "no-cases"
+title = "The best fit with none of the collected cases played: the land as if they had not happened"
+[variant.set]
+"nature.cases" = "off"
+
+[[variant]]
+name = "levers-2030"
+title = "The best fit with every case's lever pulled in 2030"
+[variant.set]
+"nature.lever_year" = 2030

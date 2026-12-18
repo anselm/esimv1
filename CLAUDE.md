@@ -647,3 +647,6 @@ how to run it. Development runs on canada1; a read-only copy is deployed to esim
   sharing rule is superseded: the page reads the engine's run.
   Later that day: the globe is `viewer/src/Bioregions.svelte` (tag `<esim-bioregions>`, with the cards as pins), `/bioregions`
   lands on the base run's page, and variants `fit-twice` and `fit-world3` are the other two fits (peaks 2026 and 2070 against 2136).
+  That night the pins were wired in: `regions.nature` (`core/crates/modules/src/nature.rs`) keeps six stocks per bioregion and plays
+  the cards of `human-impacts.toml` (fields `mechanism`, `from`, `years`, `loss`, all guesses; `cases.csv` places them); soil and
+  water scale the harvest; variants `no-cases`, `levers-2030`. After changing a card: rerun all twelve variants, then the build script.

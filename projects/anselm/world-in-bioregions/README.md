@@ -78,10 +78,31 @@ The remaining runs change one thing in the first:
 - **Half the convertible land set aside from 2030**: cropland stops at 2.1 billion hectares instead of 2.5, food per
   person in 2100 is a sixth lower, and the peak and decline are much the same.
 
+## The pins: what people did to the land
+
+The globe carries 73 pins. Each is a case of something people did or are doing to a living system: the ploughing
+of the southern Plains, the draining of the Aral Sea, the trawling of the Grand Banks. The model plays 58 of them.
+
+Each bioregion has six living stocks, from intact to gone: soil, water, forest, the life of its seas and rivers,
+wildlife, and freedom from poison. A case draws one of them down in the bioregion its pin falls in, from a start
+year, for a number of years, by a stated share. A stock that nothing is drawing on recovers slowly. Lost soil and
+water lower the harvest of the cropland there, and through the harvest reach the people that state feeds.
+
+In the first run the cases take 4 percent of the world's harvest by 2020 and leave 110 million fewer people alive
+than the run without them (6.34 billion against 6.45). The land's health, averaged over the land, is 0.86 in 2020
+against 0.92 without the cases. Pulling every lever in 2030 changes little, because by then most of the cases
+have run their course.
+
+How far to trust this: the cases are written from memory and unchecked, and each one's start, length and size is
+a guess. Fifteen are not played, thirteen of them because they are driven by warming, which this model lacks. A
+bioregion with no pin is undamaged in the model, because the model has no general rule for water drawn, forest cut
+or fish taken. Forest, fisheries, wildlife and poison move the health figure and nothing else.
+
 ## What it leaves out
 
 - **Movement.** Nobody migrates, and a piece keeps its 2020 share of its state's people for four centuries.
 - **Trade in anything but food**, and money, debt and prices altogether.
+- **A map of rivers, forests and catches.** Damage to the land comes only from the pinned cases.
 - **Climate.** Nothing here warms, dries a forest or floods a delta. The simulator computes warming in the Earth
   2100 project; the two are not joined.
 - **Governments that fail.** Decline is a smooth worsening. A state cannot break.

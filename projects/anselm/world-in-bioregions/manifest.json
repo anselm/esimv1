@@ -20,6 +20,14 @@
       }
     },
     {
+      "id": "nature",
+      "kind": "regions.nature",
+      "params": {
+        "dt_years": 0.5,
+        "folder": "bioregions"
+      }
+    },
+    {
       "id": "states",
       "kind": "regions.states",
       "params": {
@@ -96,7 +104,7 @@
   ],
   "from": {
     "entry": "core/manifests/w2-regions.js",
-    "hash": "sha256:fa0ad6e109d1959adbfcdcb5eb7543d2e964605ebd9c6af479194bade2d1f983",
+    "hash": "sha256:0c72dc4000300679e093043dfcfdea93f34db15d3272ae9014091e37823bc726",
     "language": "javascript"
   },
   "manifest": "manifest/1"
