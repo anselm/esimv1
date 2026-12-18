@@ -1,0 +1,98 @@
+# A project: who asked for what, in their words, and the manifest beside it.
+area = "anselm"
+name = "limits-to-growth"
+title = "The limits to growth, replayed"
+featured = false
+description = "The world as one place, 1900 to 2100, in five parts that feed each other: people, industry, farmland, a finite stock of resources and a pollution that lingers. An analogue of World3, the model behind The Limits to Growth (1972), fitted to reproduce its standard run and then run beside what actually happened. The variants change one contested assumption at a time: how much there is in the ground, whether a substitute arrives and what it costs, how clean and efficient industry gets. Each is an assumption, never a forecast."
+created = "2026-12-17"
+by = "anselm, via claude 2026-12-17"
+engine = "0.4.0"
+
+# Variants: one assumption changed at a time on top of the manifest.
+
+[[variant]]
+name = "standard"
+title = "The standard run: nothing changes course"
+
+[[variant]]
+name = "resources-doubled"
+title = "Twice as much in the ground"
+[variant.set]
+"resources.initial" = 2e12
+
+[[variant]]
+name = "resources-tenfold"
+title = "Ten times as much in the ground"
+[variant.set]
+"resources.initial" = 1e13
+
+[[variant]]
+name = "efficiency-2025"
+title = "From 2025: a quarter of the resources and pollution for the same output, and half again the yield"
+[variant.set]
+"resources.policy_year" = 2025
+"resources.policy_use" = 0.25
+"pollution.policy_year" = 2025
+"pollution.policy_pollution" = 0.25
+"agriculture.policy_year" = 2025
+"agriculture.policy_yield" = 1.5
+
+[[variant]]
+name = "substitute-cheap"
+title = "A cheap substitute replaces the stock, 2025 to 2065"
+[variant.set]
+"resources.renewable_from" = 2025
+"resources.renewable_max" = 0.95
+"resources.renewable_cost" = 0.08
+
+[[variant]]
+name = "substitute-costly"
+title = "A costly substitute replaces the stock, 2025 to 2065"
+[variant.set]
+"resources.renewable_from" = 2025
+"resources.renewable_max" = 0.95
+"resources.renewable_cost" = 0.35
+
+[[variant]]
+name = "substitute-early"
+title = "A cheap substitute, begun in 1990"
+[variant.set]
+"resources.renewable_from" = 1990
+"resources.renewable_max" = 0.95
+"resources.renewable_cost" = 0.08
+
+[[variant]]
+name = "everything-2025"
+title = "From 2025: a cheap substitute, clean and efficient industry, smaller families, less growth"
+[variant.set]
+"resources.renewable_from" = 2025
+"resources.renewable_max" = 0.95
+"resources.renewable_cost" = 0.08
+"resources.policy_year" = 2025
+"resources.policy_use" = 0.5
+"pollution.policy_year" = 2025
+"pollution.policy_pollution" = 0.25
+"agriculture.policy_year" = 2025
+"agriculture.policy_yield" = 1.5
+"people.policy_year" = 2025
+"people.policy_births" = 0.8
+"capital.policy_year" = 2025
+"capital.policy_invest" = -0.05
+
+[[variant]]
+name = "everything-1975"
+title = "The same, begun in 1975"
+[variant.set]
+"resources.renewable_from" = 1975
+"resources.renewable_max" = 0.95
+"resources.renewable_cost" = 0.08
+"resources.policy_year" = 1975
+"resources.policy_use" = 0.5
+"pollution.policy_year" = 1975
+"pollution.policy_pollution" = 0.25
+"agriculture.policy_year" = 1975
+"agriculture.policy_yield" = 1.5
+"people.policy_year" = 1975
+"people.policy_births" = 0.8
+"capital.policy_year" = 1975
+"capital.policy_invest" = -0.05

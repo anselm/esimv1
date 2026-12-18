@@ -1,0 +1,58 @@
+<!-- The page for one run of this project: HTML, with the site's views placed by tag (docs/system/pages).
+     It serves every variant, so the words say what to look at and the numbers come from the run. -->
+
+<p class="nb-lede">This is the whole world as one place, from 1900 to 2100, in five parts that feed each other: people, industry, farmland, a finite stock of resources, and a pollution that lingers. Drag the bar to move through the years. The sentences below it say what has happened so far.</p>
+
+<div class="nb-counters">
+  <esim-counter series="limits.people" label="people"></esim-counter>
+  <esim-counter series="limits.life_expectancy" label="life expectancy, years"></esim-counter>
+  <esim-counter series="limits.food_per_person" label="food per person (a person needs 230)"></esim-counter>
+  <esim-counter series="limits.resources_left" label="share of resources left"></esim-counter>
+</div>
+<esim-timeline></esim-timeline>
+<esim-story count="6"></esim-story>
+
+<esim-tabs>
+
+<section title="People">
+<p>The teal line is the model. The second line is what happened, where a record exists. The model was not fitted to the record, so the gap between the two is a finding: after 1970 the real world did better than this model's world.</p>
+<div class="nb-cols">
+  <esim-chart series="limits.people" against="record.people" against-label="what happened" title="people"></esim-chart>
+  <esim-chart series="limits.life_expectancy" against="record.life_expectancy" against-label="what happened" title="life expectancy, years"></esim-chart>
+  <esim-chart series="limits.birth_rate" title="births per thousand people a year"></esim-chart>
+  <esim-chart series="limits.death_rate" title="deaths per thousand people a year"></esim-chart>
+</div>
+</section>
+
+<section title="Why it turns">
+<p>Read these in order. Resources run down. Getting what is left takes a growing share of industry. Industry then makes less per person. Farms, which buy their yield from industry, grow less. Pollution arrives twenty years after it was made.</p>
+<div class="nb-cols">
+  <esim-chart series="limits.resources_left" title="1. share of resources left"></esim-chart>
+  <esim-chart series="limits.capital_share_to_resources" title="2. share of industry spent getting resources"></esim-chart>
+  <esim-chart series="limits.industrial_output_per_person" title="3. goods made per person"></esim-chart>
+  <esim-chart series="limits.food_per_person" title="4. food per person (230 is the need)"></esim-chart>
+  <esim-chart series="limits.pollution_index" title="5. pollution (1 is the level of 1970)"></esim-chart>
+  <esim-chart series="limits.substitute_share" title="share of resource use met by a substitute" optional></esim-chart>
+</div>
+</section>
+
+<section title="Against World3">
+<p>The second line here is the standard run of World3, the 1972 model this one imitates. In the standard variant the two should lie close together, because this model's constants were fitted to it. In the other variants they part, and the distance is what the changed assumption did.</p>
+<div class="nb-cols">
+  <esim-chart series="limits.people" against="world3.people" against-label="World3 standard run" title="people"></esim-chart>
+  <esim-chart series="limits.industrial_output_per_person" against="world3.industrial_output_per_person" against-label="World3 standard run" title="goods made per person"></esim-chart>
+  <esim-chart series="limits.food_per_person" against="world3.food_per_person" against-label="World3 standard run" title="food per person"></esim-chart>
+  <esim-chart series="limits.pollution_index" against="world3.pollution_index" against-label="World3 standard run" title="pollution"></esim-chart>
+</div>
+</section>
+
+<section title="How far to trust it">
+<ul>
+  <li>This is an imitation of World3, not World3. It keeps one number for all people where World3 keeps four age groups, and it has simpler farmland.</li>
+  <li>Its tables were written from memory of the published model and not checked against the book. Eighteen constants were then fitted so that the standard variant follows World3's standard run, to within about 6 percent on average; the population runs up to a tenth low.</li>
+  <li>Following World3 closely is not evidence that World3 is right. The record is the test, and on the record the standard run is already behind: 6.4 billion people in 2023 against 8.1 billion counted, and a life expectancy of 58 years against 73.</li>
+  <li>One stock stands for every resource and one for every pollutant. There is no money, no trade, no climate and no government in this model, and every person and place is the same.</li>
+</ul>
+</section>
+
+</esim-tabs>

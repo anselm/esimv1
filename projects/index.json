@@ -347,6 +347,302 @@
   },
   {
     "area": "anselm",
+    "by": "anselm, via claude 2026-12-17",
+    "created": "2026-12-17",
+    "description": "The world as one place, 1900 to 2100, in five parts that feed each other: people, industry, farmland, a finite stock of resources and a pollution that lingers. An analogue of World3, the model behind The Limits to Growth (1972), fitted to reproduce its standard run and then run beside what actually happened. The variants change one contested assumption at a time: how much there is in the ground, whether a substitute arrives and what it costs, how clean and efficient industry gets. Each is an assumption, never a forecast.",
+    "engine": "0.4.0",
+    "featured": false,
+    "kinds": [
+      "limits.resources",
+      "limits.capital",
+      "limits.agriculture",
+      "limits.pollution",
+      "limits.people",
+      "obs.table",
+      "obs.table"
+    ],
+    "name": "limits-to-growth",
+    "path": "anselm/limits-to-growth",
+    "runs": [
+      {
+        "all_ledgers_closed": true,
+        "digest": "f8134804d3178426",
+        "end": 4102444800,
+        "events": 4618,
+        "id": "efficiency-2025",
+        "made": 1797580076,
+        "name": "w1-limits-standard",
+        "seed": 1,
+        "set": {
+          "agriculture.policy_year": "2025",
+          "agriculture.policy_yield": "1.5",
+          "pollution.policy_pollution": "0.25",
+          "pollution.policy_year": "2025",
+          "resources.policy_use": "0.25",
+          "resources.policy_year": "2025"
+        },
+        "start": -2208988800,
+        "variant": "efficiency-2025",
+        "verdict": "holds"
+      },
+      {
+        "all_ledgers_closed": true,
+        "digest": "864e1711effd411c",
+        "end": 4102444800,
+        "events": 4614,
+        "id": "everything-1975",
+        "made": 1797580079,
+        "name": "w1-limits-standard",
+        "seed": 1,
+        "set": {
+          "agriculture.policy_year": "1975",
+          "agriculture.policy_yield": "1.5",
+          "capital.policy_invest": "-0.05",
+          "capital.policy_year": "1975",
+          "people.policy_births": "0.8",
+          "people.policy_year": "1975",
+          "pollution.policy_pollution": "0.25",
+          "pollution.policy_year": "1975",
+          "resources.policy_use": "0.5",
+          "resources.policy_year": "1975",
+          "resources.renewable_cost": "0.08",
+          "resources.renewable_from": "1975",
+          "resources.renewable_max": "0.95"
+        },
+        "start": -2208988800,
+        "variant": "everything-1975",
+        "verdict": "holds"
+      },
+      {
+        "all_ledgers_closed": true,
+        "digest": "e90c7d1fc6639a14",
+        "end": 4102444800,
+        "events": 4617,
+        "id": "everything-2025",
+        "made": 1797580078,
+        "name": "w1-limits-standard",
+        "seed": 1,
+        "set": {
+          "agriculture.policy_year": "2025",
+          "agriculture.policy_yield": "1.5",
+          "capital.policy_invest": "-0.05",
+          "capital.policy_year": "2025",
+          "people.policy_births": "0.8",
+          "people.policy_year": "2025",
+          "pollution.policy_pollution": "0.25",
+          "pollution.policy_year": "2025",
+          "resources.policy_use": "0.5",
+          "resources.policy_year": "2025",
+          "resources.renewable_cost": "0.08",
+          "resources.renewable_from": "2025",
+          "resources.renewable_max": "0.95"
+        },
+        "start": -2208988800,
+        "variant": "everything-2025",
+        "verdict": "holds"
+      },
+      {
+        "all_ledgers_closed": true,
+        "digest": "4709f179a45dbdd6",
+        "end": 4102444800,
+        "events": 4620,
+        "id": "resources-doubled",
+        "made": 1797580075,
+        "name": "w1-limits-standard",
+        "seed": 1,
+        "set": {
+          "resources.initial": "2000000000000.0"
+        },
+        "start": -2208988800,
+        "variant": "resources-doubled",
+        "verdict": "holds"
+      },
+      {
+        "all_ledgers_closed": true,
+        "digest": "41192d9ea552b8de",
+        "end": 4102444800,
+        "events": 4619,
+        "id": "resources-tenfold",
+        "made": 1797580076,
+        "name": "w1-limits-standard",
+        "seed": 1,
+        "set": {
+          "resources.initial": "10000000000000.0"
+        },
+        "start": -2208988800,
+        "variant": "resources-tenfold",
+        "verdict": "holds"
+      },
+      {
+        "all_ledgers_closed": true,
+        "digest": "a371a1e86cf1294f",
+        "end": 4102444800,
+        "events": 4620,
+        "id": "standard",
+        "made": 1797580075,
+        "name": "w1-limits-standard",
+        "seed": 1,
+        "set": {},
+        "start": -2208988800,
+        "variant": "standard",
+        "verdict": "holds"
+      },
+      {
+        "all_ledgers_closed": true,
+        "digest": "d979be6bc6da602c",
+        "end": 4102444800,
+        "events": 4618,
+        "id": "substitute-cheap",
+        "made": 1797580077,
+        "name": "w1-limits-standard",
+        "seed": 1,
+        "set": {
+          "resources.renewable_cost": "0.08",
+          "resources.renewable_from": "2025",
+          "resources.renewable_max": "0.95"
+        },
+        "start": -2208988800,
+        "variant": "substitute-cheap",
+        "verdict": "holds"
+      },
+      {
+        "all_ledgers_closed": true,
+        "digest": "fc947e47f5c3e6a8",
+        "end": 4102444800,
+        "events": 4618,
+        "id": "substitute-costly",
+        "made": 1797580077,
+        "name": "w1-limits-standard",
+        "seed": 1,
+        "set": {
+          "resources.renewable_cost": "0.35",
+          "resources.renewable_from": "2025",
+          "resources.renewable_max": "0.95"
+        },
+        "start": -2208988800,
+        "variant": "substitute-costly",
+        "verdict": "holds"
+      },
+      {
+        "all_ledgers_closed": true,
+        "digest": "959ebbcce418d230",
+        "end": 4102444800,
+        "events": 4619,
+        "id": "substitute-early",
+        "made": 1797580078,
+        "name": "w1-limits-standard",
+        "seed": 1,
+        "set": {
+          "resources.renewable_cost": "0.08",
+          "resources.renewable_from": "1990",
+          "resources.renewable_max": "0.95"
+        },
+        "start": -2208988800,
+        "variant": "substitute-early",
+        "verdict": "holds"
+      }
+    ],
+    "title": "The limits to growth, replayed",
+    "variant": [
+      {
+        "name": "standard",
+        "title": "The standard run: nothing changes course"
+      },
+      {
+        "name": "resources-doubled",
+        "set": {
+          "resources.initial": 2000000000000.0
+        },
+        "title": "Twice as much in the ground"
+      },
+      {
+        "name": "resources-tenfold",
+        "set": {
+          "resources.initial": 10000000000000.0
+        },
+        "title": "Ten times as much in the ground"
+      },
+      {
+        "name": "efficiency-2025",
+        "set": {
+          "agriculture.policy_year": 2025,
+          "agriculture.policy_yield": 1.5,
+          "pollution.policy_pollution": 0.25,
+          "pollution.policy_year": 2025,
+          "resources.policy_use": 0.25,
+          "resources.policy_year": 2025
+        },
+        "title": "From 2025: a quarter of the resources and pollution for the same output, and half again the yield"
+      },
+      {
+        "name": "substitute-cheap",
+        "set": {
+          "resources.renewable_cost": 0.08,
+          "resources.renewable_from": 2025,
+          "resources.renewable_max": 0.95
+        },
+        "title": "A cheap substitute replaces the stock, 2025 to 2065"
+      },
+      {
+        "name": "substitute-costly",
+        "set": {
+          "resources.renewable_cost": 0.35,
+          "resources.renewable_from": 2025,
+          "resources.renewable_max": 0.95
+        },
+        "title": "A costly substitute replaces the stock, 2025 to 2065"
+      },
+      {
+        "name": "substitute-early",
+        "set": {
+          "resources.renewable_cost": 0.08,
+          "resources.renewable_from": 1990,
+          "resources.renewable_max": 0.95
+        },
+        "title": "A cheap substitute, begun in 1990"
+      },
+      {
+        "name": "everything-2025",
+        "set": {
+          "agriculture.policy_year": 2025,
+          "agriculture.policy_yield": 1.5,
+          "capital.policy_invest": -0.05,
+          "capital.policy_year": 2025,
+          "people.policy_births": 0.8,
+          "people.policy_year": 2025,
+          "pollution.policy_pollution": 0.25,
+          "pollution.policy_year": 2025,
+          "resources.policy_use": 0.5,
+          "resources.policy_year": 2025,
+          "resources.renewable_cost": 0.08,
+          "resources.renewable_from": 2025,
+          "resources.renewable_max": 0.95
+        },
+        "title": "From 2025: a cheap substitute, clean and efficient industry, smaller families, less growth"
+      },
+      {
+        "name": "everything-1975",
+        "set": {
+          "agriculture.policy_year": 1975,
+          "agriculture.policy_yield": 1.5,
+          "capital.policy_invest": -0.05,
+          "capital.policy_year": 1975,
+          "people.policy_births": 0.8,
+          "people.policy_year": 1975,
+          "pollution.policy_pollution": 0.25,
+          "pollution.policy_year": 1975,
+          "resources.policy_use": 0.5,
+          "resources.policy_year": 1975,
+          "resources.renewable_cost": 0.08,
+          "resources.renewable_from": 1975,
+          "resources.renewable_max": 0.95
+        },
+        "title": "The same, begun in 1975"
+      }
+    ]
+  },
+  {
+    "area": "anselm",
     "by": "anselm, via claude 2026-11-08",
     "cover": "cover.png",
     "cover_caption": "The window from the run page's three-dimensional view: Samuel P. Taylor State Park and the Nicasio Valley from the elevation model, the vertical stretched twice, every OpenStreetMap building a box, the fire's arrival draped over the ground at the time cursor, and the two named places staked on it. The scale-5 run at 08:00 Pacific on 2 October, three hours after the fire reached the house; dark mode, 2026-11-08.",
