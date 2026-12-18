@@ -47,6 +47,7 @@ export function describe(root, url) {
   }
   if (top === 'kinds') return { ...page, title: `Module kinds · ${SITE}`, description: 'Every module kind the simulator has, from its own declaration: what it reads, writes, publishes and accounts for, with every parameter named, defaulted and sourced.' }
   if (top === 'runs' || top === 'run') return { ...page, title: `Runs · ${SITE}` }
+  if (top === 'bioregions') return { ...page, title: `The land in bioregions · ${SITE}`, description: 'The land in 227 bioregions with the states that share each, the people who live there, and one run of a world model played over them: a sketch.' }
   if (top === 'world') return { ...page, title: `A planet of objects · ${SITE}`, description: 'Human actions and their downstream consequences as cards on a globe, with the people involved and a lever on each: a sketch that can be played, on the simulator\'s own warming.' }
   if (top === 'new') return { ...page, title: `New project · ${SITE}` }
   if (parts.length === 1) {

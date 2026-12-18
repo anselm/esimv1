@@ -10,6 +10,7 @@
   import Kinds from './lib/Kinds.svelte'
   import Compare from './lib/Compare.svelte'
   import World from './lib/World.svelte'
+  import Bioregions from './lib/Bioregions.svelte'
 </script>
 
 <main class="mx-auto max-w-6xl px-4 pb-16 pt-14 sm:px-6">
@@ -45,6 +46,8 @@
     {/key}
   {:else if route.world}
     <World />
+  {:else if route.bioregions}
+    <Bioregions />
   {:else if route.runs}
     <RunList />
   {:else}

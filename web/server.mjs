@@ -65,7 +65,7 @@ const STORE = storeFrom(process.env.ESIM_STORE), STORE_FIRST = process.env.ESIM_
 const PUBLIC = process.env.ESIM_PUBLIC === '1'
 // Area names the viewer and the server need for themselves (routes, system folders),
 // refused as areas even when attest has given someone that handle.
-const RESERVED_AREAS = new Set('docs doc system runs run new kinds api compare all world projects project index assets socket.io guest esim admin'.split(' '))
+const RESERVED_AREAS = new Set('docs doc system runs run new kinds api compare all world bioregions projects project index assets socket.io guest esim admin'.split(' '))
 // Second tier when the Anthropic API is not usable (no key, no credit): a local model
 // through ollama, labelled as such in the answer. Third tier is the person's own TOML.
 const OLLAMA = process.env.OLLAMA_URL || 'http://127.0.0.1:11434'

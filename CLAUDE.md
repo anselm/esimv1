@@ -625,3 +625,13 @@ how to run it. Development runs on canada1; a read-only copy is deployed to esim
   recalled) on a globe with actors, levers and regional bottom lines. The planet tier is four Earth 2100 runs read into
   `web/public/world/world.json` by `python3 web/scripts/world-build.py` (rerun after those runs or the cards change); the
   card tier runs in the page by one arranged rule with guessed constants. It is a sketch and says so on the page.
+- The limits family and the bioregions (2026-12-17, `devlog/20261217-a-world3-analogue-and-bioregions.md`; Anselm: "lets
+  speedrun a world3 analogue and then do a bioregional map"): `core/crates/modules/src/limits.rs` is a World3 analogue
+  in five kinds plus `obs.table` (tables recalled, eighteen constants fitted to pyworld3's standard run, which is in
+  `core/data/events/limits/` beside the real record); manifest `core/manifests/w1-limits-standard.js`, project
+  `anselm/limits-to-growth` (nine variants; rerun all after a change, a second each). `/bioregions`
+  (`web/src/lib/Bioregions.svelte`) draws 227 bioregions grouped from RESOLVE Ecoregions 2017 by
+  `web/scripts/bioregions-build.py` (needs numpy, scipy, Pillow and GDAL-made rasters; rerun after the limits runs
+  change, it also writes `web/public/world/limits.json`). One Earth's bioregions are non-commercial: do not use them.
+  The rule that shares the world model out between bioregions is arranged. `<esim-chart against="series">` draws a
+  second series as the record. Not deployed.
