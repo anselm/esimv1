@@ -101,10 +101,10 @@
     })
   }
   function landTexture(rings, dark) {
-    const W = 2048, H = 1024, cv = document.createElement('canvas'); cv.width = W; cv.height = H
+    const W = 4096, H = 2048, cv = document.createElement('canvas'); cv.width = W; cv.height = H
     const ctx = cv.getContext('2d')
     ctx.fillStyle = dark ? '#12161b' : '#dfe8f0'; ctx.fillRect(0, 0, W, H)
-    ctx.fillStyle = dark ? '#2a2e33' : '#f5f2eb'; ctx.strokeStyle = dark ? '#474c52' : '#b3bac2'; ctx.lineWidth = 1
+    ctx.fillStyle = dark ? '#2a2e33' : '#f5f2eb'; ctx.strokeStyle = dark ? '#6a7078' : '#8d959e'; ctx.lineWidth = 2
     for (const list of Object.values(rings)) for (const ring of list) {
       ctx.beginPath()
       ring.forEach(([lon, lat], k) => { const x = ((lon + 180) / 360) * W, y = ((90 - lat) / 180) * H; k ? ctx.lineTo(x, y) : ctx.moveTo(x, y) })
@@ -137,6 +137,24 @@
     fetch('/docs/country-outlines.json').then((r) => (r.ok ? r.json() : null)).then((rings) => {
       if (!rings || !three) return
       sphere.material.map = landTexture(rings, dark); sphere.material.color.set(0xffffff); sphere.material.needsUpdate = true
+      // the bioregions' edges, drawn over the land: every tenth of a degree whose neighbour is another bioregion
+      const img = new Image()
+      img.onload = () => {
+        if (!three) return
+        const W = img.width, H = img.height, cv = document.createElement('canvas'); cv.width = W; cv.height = H
+        const ctx = cv.getContext('2d'); ctx.drawImage(img, 0, 0)
+        const px = ctx.getImageData(0, 0, W, H), d = px.data, id = new Uint16Array(W * H)
+        for (let k = 0; k < W * H; k++) id[k] = d[k * 4] + d[k * 4 + 1] * 256
+        const [r, g, b] = dark ? [120, 200, 190] : [14, 122, 116]
+        for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+          const k = y * W + x, me = id[k], edge = me && ((x + 1 < W && id[k + 1] && id[k + 1] !== me) || (y + 1 < H && id[k + W] && id[k + W] !== me))
+          d[k * 4] = r; d[k * 4 + 1] = g; d[k * 4 + 2] = b; d[k * 4 + 3] = edge ? 170 : 0
+        }
+        ctx.putImageData(px, 0, 0)
+        const base = sphere.material.map.image; base.getContext('2d').drawImage(cv, 0, 0, base.width, base.height)
+        sphere.material.map.needsUpdate = true
+      }
+      img.src = '/world/bioregions.png'
     }).catch(() => {})
 
     // one stalk and head per card, and its actors as small points on thin lines
@@ -256,7 +274,7 @@
 <a use:link={{}} class="floating left-3 top-3 hover:text-brand">← esim</a>
 
 <h1 class="text-xl font-medium">A planet of objects</h1>
-<p class="mt-1 max-w-3xl text-sm muted">Each pin is something people do to a living system, with the people involved floating above it and the consequences running down a chain. The warming is the simulator's own, on four assumptions about emissions. The cards are a sketch: {world?.cards.length ?? ''} cases written from memory and moved by one simple rule, so the numbers show the shape of an argument and are not estimates. Choose a pin, pull its lever, and play the years.</p>
+<p class="mt-1 max-w-3xl text-sm muted">Each pin is something people do to a living system, with the people involved floating above it and the consequences running down a chain. The warming is the simulator's own, on four assumptions about emissions. The cards are a sketch: {world?.cards.length ?? ''} cases written from memory and moved by one simple rule, so the numbers show the shape of an argument and are not estimates. Choose a pin, pull its lever, and play the years. The faint teal lines on the land are bioregions and the grey lines are states: <a class="text-brand hover:underline" href="/bioregions">see the world by bioregion</a>.</p>
 
 {#if error}<p class="mt-6 text-sm text-leak">{error}</p>{/if}
 

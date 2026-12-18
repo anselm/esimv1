@@ -94,7 +94,7 @@
     const [W, H] = data.grid
     const lut = new THREE.DataTexture(new Uint8Array(1024 * 4), 1024, 1, THREE.RGBAFormat); lut.magFilter = lut.minFilter = THREE.NearestFilter
     const uniforms = { ids: { value: null }, lut: { value: lut }, texel: { value: new THREE.Vector2(1 / W, 1 / H) }, sel: { value: 0 }, has: { value: 0 },
-      sea: { value: new THREE.Color(dark ? 0x12161b : 0xdfe8f0) }, ink: { value: new THREE.Color(dark ? 0xffffff : 0x111111) }, edge: { value: new THREE.Color(dark ? 0x0c0f12 : 0xffffff) } }
+      sea: { value: new THREE.Color(dark ? 0x12161b : 0xdfe8f0) }, ink: { value: new THREE.Color(dark ? 0xffffff : 0x111111) }, edge: { value: new THREE.Color(dark ? 0xf2fffc : 0x08302d) } }
     const material = new THREE.ShaderMaterial({ uniforms,
       vertexShader: 'varying vec2 vUv; varying float vFace; void main(){ vUv = uv; vec4 p = modelViewMatrix * vec4(position, 1.0); vFace = max(dot(normalize(normalMatrix * normal), normalize(-p.xyz)), 0.0); gl_Position = projectionMatrix * p; }',
       fragmentShader: `uniform sampler2D ids, lut; uniform vec2 texel; uniform float sel, has; uniform vec3 sea, ink, edge; varying vec2 vUv; varying float vFace;
@@ -103,7 +103,7 @@
           if (has < 0.5) { gl_FragColor = vec4(sea, 1.0); return; }
           float id = idAt(vUv), a = idAt(vUv + vec2(texel.x, 0.0)), b = idAt(vUv + vec2(0.0, texel.y)), c = idAt(vUv - vec2(texel.x, 0.0)), d = idAt(vUv - vec2(0.0, texel.y));
           vec3 col = id < 0.5 ? sea : texture2D(lut, vec2((id + 0.5) / 1024.0, 0.5)).rgb;
-          if (id > 0.5 && (a != id || b != id)) col = mix(col, edge, 0.55);
+          if (id > 0.5 && ((a != id && a > 0.5) || (b != id && b > 0.5) || (c != id && c > 0.5) || (d != id && d > 0.5))) col = mix(col, edge, 0.8);
           if (sel > 0.5) {
             bool me = abs(id - sel) < 0.5;
             bool rim = (abs(a - sel) < 0.5) != me || (abs(b - sel) < 0.5) != me || (abs(c - sel) < 0.5) != me || (abs(d - sel) < 0.5) != me;
@@ -132,7 +132,7 @@
       for (const list of Object.values(rings)) for (const ring of list) for (let k = 0; k + 1 < ring.length; k++) {
         const a = xyz(ring[k][1], ring[k][0], 1.0015), b = xyz(ring[k + 1][1], ring[k + 1][0], 1.0015); seg.push(a.x, a.y, a.z, b.x, b.y, b.z)
       }
-      scene.add(new THREE.LineSegments(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(seg, 3)), new THREE.LineBasicMaterial({ color: dark ? 0xffffff : 0x000000, transparent: true, opacity: dark ? 0.5 : 0.55 })))
+      scene.add(new THREE.LineSegments(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(seg, 3)), new THREE.LineBasicMaterial({ color: dark ? 0xffffff : 0x000000, transparent: true, opacity: 0.28 })))
     }).catch(() => {})
 
     const controls = new OrbitControls(camera, canvas)
@@ -198,7 +198,7 @@
 <a use:link={{}} class="floating left-3 top-3 hover:text-brand">← esim</a>
 
 <h1 class="text-xl font-medium">The land in bioregions</h1>
-<p class="mt-1 max-w-3xl text-sm muted">The coloured patches are {data?.regions.length ?? ''} bioregions: stretches of land that share a climate and a kind of living cover. The thin lines are states. People live and farm in the first; industry, health services and the trade in food belong to the second. Move the year from 1900 to 2300 to watch one run of a model of both, and tap a patch for its numbers. Everything after 2020 is the model running on from its assumptions, not a forecast.</p>
+<p class="mt-1 max-w-3xl text-sm muted">The coloured patches are {data?.regions.length ?? ''} bioregions: stretches of land that share a climate and a kind of living cover. The strong lines are their edges and the faint lines are states. People live and farm in the first; industry, health services and the trade in food belong to the second. Move the year from 1900 to 2300 to watch one run of a model of both, and tap a patch for its numbers. Everything after 2020 is the model running on from its assumptions, not a forecast.</p>
 
 {#if error}<p class="mt-6 text-sm text-leak">{error}</p>{/if}
 

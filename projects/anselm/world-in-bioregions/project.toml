@@ -2,7 +2,9 @@
 area = "anselm"
 name = "world-in-bioregions"
 title = "The world in bioregions and states"
-featured = false
+featured = true
+cover = "cover.png"
+cover_caption = "The globe page, 2026-12-18: bioregions coloured by years of life in 2150 in the base run, their edges as strong lines and states as faint ones."
 description = "The world from 1900 to 2300 as 206 states and 185 bioregions. People live and farm in the pieces where the two overlap; states hold industry and trade food across their borders; bioregions hold the land. Fitted to each state's recorded people and life expectancy to 2020, then run on. The variants change one contested assumption at a time."
 created = "2026-12-18"
 by = "anselm, via claude 2026-12-18"
