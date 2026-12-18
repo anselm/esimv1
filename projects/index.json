@@ -2790,6 +2790,7 @@
     "featured": true,
     "kinds": [
       "limits.resources",
+      "regions.nature",
       "regions.states",
       "regions.farms",
       "regions.trade",
@@ -2802,11 +2803,11 @@
     "runs": [
       {
         "all_ledgers_closed": true,
-        "digest": "d22db24021d37dac",
+        "digest": "7ab0cb0536d48b16",
         "end": 10413792000,
-        "events": 13652,
+        "events": 15731,
         "id": "base",
-        "made": 1797585136,
+        "made": 1797588073,
         "name": "w2-regions",
         "seed": 1,
         "set": {},
@@ -2816,11 +2817,11 @@
       },
       {
         "all_ledgers_closed": true,
-        "digest": "427fec0464f109c1",
+        "digest": "6a59531785e4f683",
         "end": 10413792000,
-        "events": 13674,
+        "events": 15753,
         "id": "borders-closed-2030",
-        "made": 1797585141,
+        "made": 1797588081,
         "name": "w2-regions",
         "seed": 1,
         "set": {
@@ -2832,11 +2833,11 @@
       },
       {
         "all_ledgers_closed": true,
-        "digest": "81855c40acd8d4bb",
+        "digest": "a731b246843a4b14",
         "end": 10413792000,
-        "events": 13647,
+        "events": 15727,
         "id": "fit-twice",
-        "made": 1797587503,
+        "made": 1797588074,
         "name": "w2-regions",
         "seed": 1,
         "set": {
@@ -2858,11 +2859,11 @@
       },
       {
         "all_ledgers_closed": true,
-        "digest": "07205c9842186624",
+        "digest": "9fece2a4350f87d9",
         "end": 10413792000,
-        "events": 13672,
+        "events": 15753,
         "id": "fit-world3",
-        "made": 1797587504,
+        "made": 1797588075,
         "name": "w2-regions",
         "seed": 1,
         "set": {
@@ -2884,11 +2885,11 @@
       },
       {
         "all_ledgers_closed": true,
-        "digest": "f010e8192145a227",
+        "digest": "7785b79ca189848e",
         "end": 10413792000,
-        "events": 13654,
+        "events": 15734,
         "id": "half-protected-2030",
-        "made": 1797585144,
+        "made": 1797588085,
         "name": "w2-regions",
         "seed": 1,
         "set": {
@@ -2901,11 +2902,43 @@
       },
       {
         "all_ledgers_closed": true,
-        "digest": "02eb76e9cc17902b",
+        "digest": "40b394ed26749991",
         "end": 10413792000,
-        "events": 13655,
+        "events": 15751,
+        "id": "levers-2030",
+        "made": 1797588087,
+        "name": "w2-regions",
+        "seed": 1,
+        "set": {
+          "nature.lever_year": "2030"
+        },
+        "start": -2208988800,
+        "variant": "levers-2030",
+        "verdict": "holds"
+      },
+      {
+        "all_ledgers_closed": true,
+        "digest": "ec41e312cad1f2fd",
+        "end": 10413792000,
+        "events": 15656,
+        "id": "no-cases",
+        "made": 1797588086,
+        "name": "w2-regions",
+        "seed": 1,
+        "set": {
+          "nature.cases": "\"off\""
+        },
+        "start": -2208988800,
+        "variant": "no-cases",
+        "verdict": "holds"
+      },
+      {
+        "all_ledgers_closed": true,
+        "digest": "5cfb97768375cc95",
+        "end": 10413792000,
+        "events": 15731,
         "id": "pollution-as-world3",
-        "made": 1797585140,
+        "made": 1797588080,
         "name": "w2-regions",
         "seed": 1,
         "set": {
@@ -2918,11 +2951,11 @@
       },
       {
         "all_ledgers_closed": true,
-        "digest": "e7d1528ff5cae634",
+        "digest": "68c8b4b92c8e5a0f",
         "end": 10413792000,
-        "events": 13652,
+        "events": 15730,
         "id": "resources-as-world3",
-        "made": 1797585137,
+        "made": 1797588077,
         "name": "w2-regions",
         "seed": 1,
         "set": {
@@ -2934,11 +2967,11 @@
       },
       {
         "all_ledgers_closed": true,
-        "digest": "029172547b9e8414",
+        "digest": "032a82e3d3ebbe65",
         "end": 10413792000,
-        "events": 13648,
+        "events": 15727,
         "id": "resources-double",
-        "made": 1797585138,
+        "made": 1797588079,
         "name": "w2-regions",
         "seed": 1,
         "set": {
@@ -2950,11 +2983,11 @@
       },
       {
         "all_ledgers_closed": true,
-        "digest": "65a1e720124bb588",
+        "digest": "563e71c2b95be8ff",
         "end": 10413792000,
-        "events": 13638,
+        "events": 15717,
         "id": "substitute-cheap-2040",
-        "made": 1797585142,
+        "made": 1797588082,
         "name": "w2-regions",
         "seed": 1,
         "set": {
@@ -2968,11 +3001,11 @@
       },
       {
         "all_ledgers_closed": true,
-        "digest": "ff3b1ba4e4acb241",
+        "digest": "00669e31d822b0eb",
         "end": 10413792000,
-        "events": 13638,
+        "events": 15716,
         "id": "substitute-costly-2040",
-        "made": 1797585143,
+        "made": 1797588084,
         "name": "w2-regions",
         "seed": 1,
         "set": {
@@ -3079,6 +3112,20 @@
           "farms.protect_share": 0.5
         },
         "title": "From 2030 half of the land that could still be converted is set aside"
+      },
+      {
+        "name": "no-cases",
+        "set": {
+          "nature.cases": "off"
+        },
+        "title": "The best fit with none of the collected cases played: the land as if they had not happened"
+      },
+      {
+        "name": "levers-2030",
+        "set": {
+          "nature.lever_year": 2030
+        },
+        "title": "The best fit with every case's lever pulled in 2030"
       }
     ]
   },
