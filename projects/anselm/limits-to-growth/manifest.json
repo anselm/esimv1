@@ -4,7 +4,7 @@
       "id": "run",
       "run": {
         "close_every": "365d",
-        "end": "2100-01-01",
+        "end": "2300-01-01",
         "name": "w1-limits-standard",
         "notes": "One world, five stocks, half-year steps. An analogue of World3's standard run, not a forecast.",
         "seed": 1,
@@ -150,7 +150,7 @@
   ],
   "from": {
     "entry": "core/manifests/w1-limits-standard.js",
-    "hash": "sha256:ebdca0688b641dd70491c3739b948da656e7a95f8a7d15a4dd9c7b7ad1585516",
+    "hash": "sha256:73927e33f26bfacd8b0cf8e0aa3ba2910099c11828cd245c78fa2288f2244666",
     "language": "javascript"
   },
   "manifest": "manifest/1"

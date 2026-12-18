@@ -635,3 +635,14 @@ how to run it. Development runs on canada1; a read-only copy is deployed to esim
   change, it also writes `web/public/world/limits.json`). One Earth's bioregions are non-commercial: do not use them.
   The rule that shares the world model out between bioregions is arranged. `<esim-chart against="series">` draws a
   second series as the record. Not deployed.
+- States and bioregions (2026-12-18, `devlog/20261218-states-and-bioregions.md`; Anselm: "move forward with a real
+  geographic bioregional model", use One Earth, 1900 to 2300): `core/crates/modules/src/regions.rs` has
+  `regions.states`, `.farms`, `.trade`, `.people` on pieces (a bioregion inside a state), with `limits.resources` and
+  `limits.pollution` unchanged as the world's; manifest `core/manifests/w2-regions.js`, record
+  `core/data/events/bioregions/` (One Earth membership CC BY-NC, tables made by `web/scripts/bioregions-build.py
+  <rasters> <owid>`, the fit in its `tools/`), project `anselm/world-in-bioregions` (eight variants). After its runs
+  change: the build script, then `python3 web/scripts/world-build.py`, then `npm run build`. The scripts need the
+  scratch venv's numpy, scipy and Pillow and the GDAL rasters; the session scratchpad that held them is not durable.
+  `/world` reads Earth 2100 runs named `<path>-2300`. The entry above about 227 own-rule bioregions and an arranged
+  sharing rule is superseded: the page reads the engine's run.
+

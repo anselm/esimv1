@@ -1,0 +1,57 @@
+<!-- The page for one run of this project: HTML, with the site's views placed by tag (docs/system/pages).
+     It serves every variant, so the words say what to look at and the numbers come from the run. -->
+
+<p class="nb-lede">The world from 1900 to 2300 as 206 states and 185 bioregions. People live and farm in the pieces where the two overlap. States hold industry and health services and trade food across their borders. Bioregions hold the land. Drag the bar through the years; the sentences say what has happened so far. <a href="/bioregions">See this on the globe.</a></p>
+
+<div class="nb-counters">
+  <esim-counter series="regions.people" label="people"></esim-counter>
+  <esim-counter series="regions.life_expectancy" label="years of life, average"></esim-counter>
+  <esim-counter series="regions.people_short_of_food" label="people where food is under the need"></esim-counter>
+  <esim-counter series="limits.resources_left" label="share of resources left"></esim-counter>
+</div>
+<esim-timeline></esim-timeline>
+<esim-story count="6"></esim-story>
+
+<esim-tabs>
+
+<section title="People">
+<p>The teal line is the model and the second line is what was counted. The model's constants were fitted to each state's record up to 2020, so closeness before then is not a test. Everything after is the model running on.</p>
+<div class="nb-cols">
+  <esim-chart series="regions.people" against="record.people" against-label="what happened" title="people"></esim-chart>
+  <esim-chart series="regions.life_expectancy" against="record.life_expectancy" against-label="what happened" title="years of life, average"></esim-chart>
+  <esim-chart series="regions.life_expectancy_richest_tenth" against="regions.life_expectancy_poorest_tenth" against-label="the poorest tenth" title="years of life, the richest tenth of people"></esim-chart>
+  <esim-chart series="regions.people_short_of_food" title="people living where food is under the need"></esim-chart>
+</div>
+</section>
+
+<section title="Land and food">
+<p>Cropland grows by converting land that could be farmed, bioregion by bioregion, until what is left costs too much. Food crosses a border only from a state with more than its people want to a state that can pay.</p>
+<div class="nb-cols">
+  <esim-chart series="regions.cropland" title="cropland, hectares"></esim-chart>
+  <esim-chart series="regions.convertible_land" title="land that could still become cropland"></esim-chart>
+  <esim-chart series="regions.food_per_person" title="food per person (230 is the need)"></esim-chart>
+  <esim-chart series="regions.food_traded_share" title="share of food that crosses a border"></esim-chart>
+</div>
+</section>
+
+<section title="Industry and resources">
+<p>Every state buys resources at one world price, which rises as the stock runs down. That is the assumption the variants argue about.</p>
+<div class="nb-cols">
+  <esim-chart series="limits.resources_left" title="share of resources left"></esim-chart>
+  <esim-chart series="limits.capital_share_to_resources" title="share of industry spent getting resources"></esim-chart>
+  <esim-chart series="regions.richest_tenth_output_per_person" against="regions.poorest_half_output_per_person" against-label="the poorest half" title="goods made per person, the richest tenth"></esim-chart>
+  <esim-chart series="limits.pollution_index" title="pollution (1 is World3's level of 1970)"></esim-chart>
+</div>
+</section>
+
+<section title="How far to trust it">
+<ul>
+  <li>The forms are those of World3, the 1972 world model, written from memory and applied to each state. Eleven constants were fitted to the record of 1905 to 2020.</li>
+  <li>In 2020 the base run has 6.4 billion people where 7.9 billion were counted. One number of people per state, with no ages, cannot keep up with a young population. Its years of life are right on average and 6 years off for the average person, state by state.</li>
+  <li>The record does not settle how much there is in the ground. World3's stock fits it a fifth worse than ten times as much, and the two part after 2020.</li>
+  <li>Nobody migrates. Only food is traded. There is no climate, no money and no government that can fail. Inside a state everyone shares its food and its death rate.</li>
+  <li>Where a state's cropland lies among its bioregions is a proxy, not a map.</li>
+</ul>
+</section>
+
+</esim-tabs>

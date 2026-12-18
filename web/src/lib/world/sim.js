@@ -6,7 +6,8 @@
 // does carry is the shape of the argument: harm passes down a chain with a delay at each step, it builds faster
 // than it heals, and cards touch each other only through shared things.
 
-export const FIRST = 2000, LAST = 2099, PLAY_FROM = 2025
+export const FIRST = 1900, LAST = 2299, PLAY_FROM = 2025
+const ERA_FROM = 1950, ERA_FULL = 2000   // the cards' actions grow from nothing to full strength over these years: a stand-in for when each began
 const TAU0 = 3          // years for the first step to follow its pressure
 const TAU = 2.5         // years for each later step to follow the one before
 const HEAL = 4          // healing is this many times slower than harm
@@ -57,7 +58,7 @@ export function simulate(world, pathId, pulled = {}, seed = 1) {
   const path = world.paths.find((p) => p.id === pathId) ?? world.paths[0]
   const e = enso(seed), n = LAST - FIRST + 1
   const live = world.cards.filter((c) => !c.past)
-  const state = Object.fromEntries(live.map((c) => [c.id, { d: [], harm: [], now: c.chain.map(() => 0.2) }]))
+  const state = Object.fromEntries(live.map((c) => [c.id, { d: [], harm: [], now: c.chain.map(() => 0) }]))
   const things = [...new Set(live.flatMap((c) => c.shared))]
   const shared = Object.fromEntries(things.map((k) => [k, new Array(n).fill(0)]))
   const sea = []; let rise = 0, market = {}
@@ -73,7 +74,8 @@ export function simulate(world, pathId, pulled = {}, seed = 1) {
       const stress = drivers.length ? drivers.reduce((a, k) => a + shared[k][i], 0) / drivers.length : 0
       const m = markets.length ? markets.reduce((a, k) => a + (market[k] ?? 0), 0) / markets.length : 0
       const at = pulled[c.id]
-      const action = c.global ? 0 : at == null || y < at ? 1 : Math.max(FLOOR, 1 - ((1 - FLOOR) * (y - at)) / RAMP)
+      const era = clamp((y - ERA_FROM) / (ERA_FULL - ERA_FROM))
+      const action = c.global ? 0 : era * (at == null || y < at ? 1 : Math.max(FLOOR, 1 - ((1 - FLOOR) * (y - at)) / RAMP))
       const target = clamp(c.global ? stress + 0.1 * m : (drivers.length ? 0.4 * action + 0.5 * stress : 0.6 * action) + 0.1 * m)
       const next = s.now.slice()
       for (let k = 0; k < next.length; k++) {

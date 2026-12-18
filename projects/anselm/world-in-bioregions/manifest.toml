@@ -1,0 +1,86 @@
+[run]
+name = "w2-regions"
+start = "1900-01-01"
+end = "2300-01-01"
+seed = 1
+close_every = "365d"
+notes = "206 states, 185 bioregions, the pieces where they overlap; half-year steps. Fitted to the record to 2020 and run on to 2300."
+
+[[module]]
+name = "resources"
+kind = "limits.resources"
+
+[module.params]
+dt_years = 0.5
+initial = 10000000000000
+
+[[module]]
+name = "states"
+kind = "regions.states"
+
+[module.params]
+dt_years = 0.5
+folder = "bioregions"
+
+[[module]]
+name = "farms"
+kind = "regions.farms"
+
+[module.params]
+dt_years = 0.5
+folder = "bioregions"
+
+[[module]]
+name = "trade"
+kind = "regions.trade"
+
+[module.params]
+folder = "bioregions"
+
+[[module]]
+name = "pollution"
+kind = "limits.pollution"
+
+[module.params]
+dt_years = 0.5
+from_farming = 0.000005
+from_industry = 0.0002
+
+[[module]]
+name = "people"
+kind = "regions.people"
+
+[module.params]
+dt_years = 0.5
+folder = "bioregions"
+
+[[module]]
+name = "record"
+kind = "obs.table"
+
+[module.params]
+columns = [
+    [
+    "people",
+    "people",
+],
+    [
+    "life_expectancy",
+    "yr",
+],
+]
+file = "world-record.csv"
+folder = "limits"
+prefix = "record."
+
+[audit]
+scores = [
+    [
+    "regions.people",
+    "record.people",
+],
+    [
+    "regions.life_expectancy",
+    "record.life_expectancy",
+],
+]

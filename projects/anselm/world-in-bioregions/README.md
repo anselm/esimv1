@@ -1,0 +1,86 @@
+# The world in bioregions and states
+
+A bioregion is a stretch of land that shares a climate and a kind of living cover: the Ganges plain, the Congo
+basin, the North American prairie. A state is a border, a government and an economy. People live in the first and
+are fed, taxed and counted by the second, and the two rarely match. The Ganges plain's 680 million people are
+split between India and Bangladesh; China reaches into more than twenty bioregions.
+
+This project is a model of the world from 1900 to 2300 that keeps both. [See it on the globe](/bioregions).
+
+## How the two are joined
+
+The unit is the **piece**: the part of one bioregion that lies inside one state. There are 624 of them.
+
+- People live in pieces and farmland is in pieces.
+- A **state** is the sum of its pieces. It holds what states hold: industry, health services, and the border
+  across which food is traded. Everyone in a state shares its food and its services.
+- A **bioregion** is the sum of its pieces. It holds what land holds: cropland, and the land that could still be
+  turned into cropland. Its land is worked by every state that reaches into it.
+- Two things belong to the whole world: a finite stock of resources that every state buys at one price, and a
+  pollution that lingers.
+
+The rules for how industry grows, how farms turn inputs into food, and how births and deaths follow food and
+health are those of World3, the model behind *The Limits to Growth* (1972), applied state by state. Three things
+were added: poorer states can catch up, medical knowledge spreads to states that could not have bought it, and
+industry cannot produce without people.
+
+## What it starts from and what it is checked against
+
+Each state starts in 1900 with its recorded people, cropland and income. Eleven constants were then fitted so that
+the run follows each state's recorded people and life expectancy, and the world's cropland, up to 2020.
+
+After fitting, the base run has 6.4 billion people in 2020 where 7.9 billion were counted, an average life of 73
+years where the record has 72, and is 6 years off for the average person when taken state by state. The shortfall
+in people is the same fault the one-world version has: one number of people per state, with no ages.
+
+The fit taught two things about the 1972 model:
+
+- **The record shows none of its pollution damage.** In World3 a lingering pollution wears out soil and shortens
+  lives. Fitted to what happened, both sources of it go to nearly nothing. The variant that restores them has 2.9
+  billion people alive in 2020.
+- **The record does not settle how much is in the ground.** Ten times World3's resource stock fits the record best.
+  World3's own stock fits it a fifth worse. Both are possible pasts, and they part after 2020.
+
+## What the runs show
+
+Each row is a run. Everything after 2020 is the model running on from its assumptions, not a forecast.
+
+```esim
+table 2100 regions.people=people regions.life_expectancy=life regions.people_short_of_food=short_of_food limits.resources_left=resources
+```
+
+```esim
+table 2200 regions.people=people regions.life_expectancy=life regions.people_short_of_food=short_of_food limits.resources_left=resources
+```
+
+- **Base** (resources ten times World3's). People rise to 9.9 billion in 2136. Then the resource stock runs low,
+  industry shrinks, and by 2299 there are 4.4 billion people with lives of 29 years. The decline the 1972 book put
+  in this century arrives in the next one.
+- **Resources as World3 has them**, with the base's other constants: the decline is already under way by 2020, which
+  the record contradicts. People peak at 4.8 billion.
+- **A substitute for the resource stock from 2040**, cheap or costly: no decline by 2300. People reach 16 billion
+  and lives shorten slowly to 65 years as land runs out.
+- **No food crosses a border from 2030**: little changes while there is plenty, and in the decline 2 billion people
+  live where food is under the need, against none with trade.
+- **Half the convertible land set aside from 2030**: cropland stops at 2.1 billion hectares instead of 2.5, food per
+  person in 2100 is a sixth lower, and the peak and decline are much the same.
+
+## What it leaves out
+
+- **Movement.** Nobody migrates, and a piece keeps its 2020 share of its state's people for four centuries.
+- **Trade in anything but food**, and money, debt and prices altogether.
+- **Climate.** Nothing here warms, dries a forest or floods a delta. The simulator computes warming in the Earth
+  2100 project; the two are not joined.
+- **Governments that fail.** Decline is a smooth worsening. A state cannot break.
+- **A map of farmland.** A state's cropland of 1900 is laid on its pieces by a proxy, so which bioregion is
+  converted first inside a state is a guess. Grazing land, cities and logging are absent.
+- **Differences inside a state.** A bioregion's years of life are the average of the states that hold it.
+
+## What this page has read
+
+- One Earth Bioregions Framework, One Earth. {2023} Los Angeles, CA. oneearth.org. CC BY-NC 4.0, non-commercial
+  use. The membership was read from its public pages on 2026-12-18.
+- RESOLVE Ecoregions 2017 (Dinerstein et al. 2017). WorldPop 2020. Natural Earth.
+- Our World in Data tables of population, life expectancy, GDP per person (Maddison Project) and cropland
+  (HYDE 3.3), fetched 2026-12-18.
+- Meadows et al., *The Limits to Growth* (1972): recalled, not opened.

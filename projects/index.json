@@ -366,11 +366,11 @@
     "runs": [
       {
         "all_ledgers_closed": true,
-        "digest": "f8134804d3178426",
-        "end": 4102444800,
-        "events": 4618,
+        "digest": "6b105188eb2caad4",
+        "end": 10413792000,
+        "events": 9220,
         "id": "efficiency-2025",
-        "made": 1797580076,
+        "made": 1797582569,
         "name": "w1-limits-standard",
         "seed": 1,
         "set": {
@@ -387,11 +387,11 @@
       },
       {
         "all_ledgers_closed": true,
-        "digest": "864e1711effd411c",
-        "end": 4102444800,
-        "events": 4614,
+        "digest": "26780c0353b84bee",
+        "end": 10413792000,
+        "events": 9219,
         "id": "everything-1975",
-        "made": 1797580079,
+        "made": 1797582574,
         "name": "w1-limits-standard",
         "seed": 1,
         "set": {
@@ -415,11 +415,11 @@
       },
       {
         "all_ledgers_closed": true,
-        "digest": "e90c7d1fc6639a14",
-        "end": 4102444800,
-        "events": 4617,
+        "digest": "8f1b3d481d8d121d",
+        "end": 10413792000,
+        "events": 9218,
         "id": "everything-2025",
-        "made": 1797580078,
+        "made": 1797582573,
         "name": "w1-limits-standard",
         "seed": 1,
         "set": {
@@ -443,11 +443,11 @@
       },
       {
         "all_ledgers_closed": true,
-        "digest": "4709f179a45dbdd6",
-        "end": 4102444800,
-        "events": 4620,
+        "digest": "8c39edad11c3a05b",
+        "end": 10413792000,
+        "events": 9220,
         "id": "resources-doubled",
-        "made": 1797580075,
+        "made": 1797582566,
         "name": "w1-limits-standard",
         "seed": 1,
         "set": {
@@ -459,11 +459,11 @@
       },
       {
         "all_ledgers_closed": true,
-        "digest": "41192d9ea552b8de",
-        "end": 4102444800,
-        "events": 4619,
+        "digest": "3960a741c3d694fe",
+        "end": 10413792000,
+        "events": 9219,
         "id": "resources-tenfold",
-        "made": 1797580076,
+        "made": 1797582568,
         "name": "w1-limits-standard",
         "seed": 1,
         "set": {
@@ -475,11 +475,11 @@
       },
       {
         "all_ledgers_closed": true,
-        "digest": "a371a1e86cf1294f",
-        "end": 4102444800,
-        "events": 4620,
+        "digest": "d9225a84d223d517",
+        "end": 10413792000,
+        "events": 9220,
         "id": "standard",
-        "made": 1797580075,
+        "made": 1797582566,
         "name": "w1-limits-standard",
         "seed": 1,
         "set": {},
@@ -489,11 +489,11 @@
       },
       {
         "all_ledgers_closed": true,
-        "digest": "d979be6bc6da602c",
-        "end": 4102444800,
-        "events": 4618,
+        "digest": "ea1757a60c844af9",
+        "end": 10413792000,
+        "events": 9220,
         "id": "substitute-cheap",
-        "made": 1797580077,
+        "made": 1797582570,
         "name": "w1-limits-standard",
         "seed": 1,
         "set": {
@@ -507,11 +507,11 @@
       },
       {
         "all_ledgers_closed": true,
-        "digest": "fc947e47f5c3e6a8",
-        "end": 4102444800,
-        "events": 4618,
+        "digest": "0643904f49f2230c",
+        "end": 10413792000,
+        "events": 9220,
         "id": "substitute-costly",
-        "made": 1797580077,
+        "made": 1797582571,
         "name": "w1-limits-standard",
         "seed": 1,
         "set": {
@@ -525,11 +525,11 @@
       },
       {
         "all_ledgers_closed": true,
-        "digest": "959ebbcce418d230",
-        "end": 4102444800,
-        "events": 4619,
+        "digest": "aebbdd18726b8017",
+        "end": 10413792000,
+        "events": 9220,
         "id": "substitute-early",
-        "made": 1797580078,
+        "made": 1797582572,
         "name": "w1-limits-standard",
         "seed": 1,
         "set": {
@@ -1695,6 +1695,23 @@
       },
       {
         "all_ledgers_closed": true,
+        "digest": "ac4a3a0054001b4f",
+        "end": 10413792000,
+        "events": 73624,
+        "id": "falling-2300",
+        "made": 1797581456,
+        "name": "p4-planet-people",
+        "seed": 1,
+        "set": {
+          "emissions.after_record": "\"grow:-3\"",
+          "run.end": "\"2300-01-01\""
+        },
+        "start": -3786825600,
+        "variant": "falling",
+        "verdict": "holds"
+      },
+      {
+        "all_ledgers_closed": true,
         "digest": "90e094cc56856c41",
         "end": 4102444800,
         "events": 33987,
@@ -1727,6 +1744,23 @@
         "verdict": "holds"
       },
       {
+        "all_ledgers_closed": false,
+        "digest": "4011999fa44b4ed4",
+        "end": 10413792000,
+        "events": 94291,
+        "id": "growing-2300",
+        "made": 1797581486,
+        "name": "p4-planet-people",
+        "seed": 1,
+        "set": {
+          "emissions.after_record": "\"grow:1\"",
+          "run.end": "\"2300-01-01\""
+        },
+        "start": -3786825600,
+        "variant": "growing",
+        "verdict": "tearing"
+      },
+      {
         "all_ledgers_closed": true,
         "digest": "852df1612e860e00",
         "end": 4102444800,
@@ -1737,6 +1771,23 @@
         "seed": 1,
         "set": {
           "emissions.after_record": "\"hold\""
+        },
+        "start": -3786825600,
+        "variant": "held",
+        "verdict": "holds"
+      },
+      {
+        "all_ledgers_closed": true,
+        "digest": "891aebe4cf7321f2",
+        "end": 10413792000,
+        "events": 91322,
+        "id": "held-2300",
+        "made": 1797581395,
+        "name": "p4-planet-people",
+        "seed": 1,
+        "set": {
+          "emissions.after_record": "\"hold\"",
+          "run.end": "\"2300-01-01\""
         },
         "start": -3786825600,
         "variant": "held",
@@ -1892,6 +1943,23 @@
         "seed": 1,
         "set": {
           "emissions.after_record": "\"zero_by:2050\""
+        },
+        "start": -3786825600,
+        "variant": "zero-by-2050",
+        "verdict": "holds"
+      },
+      {
+        "all_ledgers_closed": true,
+        "digest": "d039c9be8a72ce29",
+        "end": 10413792000,
+        "events": 67288,
+        "id": "zero-by-2050-2300",
+        "made": 1797581428,
+        "name": "p4-planet-people",
+        "seed": 1,
+        "set": {
+          "emissions.after_record": "\"zero_by:2050\"",
+          "run.end": "\"2300-01-01\""
         },
         "start": -3786825600,
         "variant": "zero-by-2050",
@@ -2708,6 +2776,221 @@
       }
     ],
     "title": "Two buckets and a tap"
+  },
+  {
+    "area": "anselm",
+    "by": "anselm, via claude 2026-12-18",
+    "created": "2026-12-18",
+    "description": "The world from 1900 to 2300 as 206 states and 185 bioregions. People live and farm in the pieces where the two overlap; states hold industry and trade food across their borders; bioregions hold the land. Fitted to each state's recorded people and life expectancy to 2020, then run on. The variants change one contested assumption at a time.",
+    "engine": "0.4.0",
+    "featured": false,
+    "kinds": [
+      "limits.resources",
+      "regions.states",
+      "regions.farms",
+      "regions.trade",
+      "limits.pollution",
+      "regions.people",
+      "obs.table"
+    ],
+    "name": "world-in-bioregions",
+    "path": "anselm/world-in-bioregions",
+    "runs": [
+      {
+        "all_ledgers_closed": true,
+        "digest": "d22db24021d37dac",
+        "end": 10413792000,
+        "events": 13652,
+        "id": "base",
+        "made": 1797583055,
+        "name": "w2-regions",
+        "seed": 1,
+        "set": {},
+        "start": -2208988800,
+        "variant": "base",
+        "verdict": "holds"
+      },
+      {
+        "all_ledgers_closed": true,
+        "digest": "427fec0464f109c1",
+        "end": 10413792000,
+        "events": 13674,
+        "id": "borders-closed-2030",
+        "made": 1797583060,
+        "name": "w2-regions",
+        "seed": 1,
+        "set": {
+          "trade.closed_from": "2030"
+        },
+        "start": -2208988800,
+        "variant": "borders-closed-2030",
+        "verdict": "holds"
+      },
+      {
+        "all_ledgers_closed": true,
+        "digest": "f010e8192145a227",
+        "end": 10413792000,
+        "events": 13654,
+        "id": "half-protected-2030",
+        "made": 1797583064,
+        "name": "w2-regions",
+        "seed": 1,
+        "set": {
+          "farms.protect_from": "2030",
+          "farms.protect_share": "0.5"
+        },
+        "start": -2208988800,
+        "variant": "half-protected-2030",
+        "verdict": "holds"
+      },
+      {
+        "all_ledgers_closed": true,
+        "digest": "02eb76e9cc17902b",
+        "end": 10413792000,
+        "events": 13655,
+        "id": "pollution-as-world3",
+        "made": 1797583059,
+        "name": "w2-regions",
+        "seed": 1,
+        "set": {
+          "pollution.from_farming": "0.0008938",
+          "pollution.from_industry": "0.02156"
+        },
+        "start": -2208988800,
+        "variant": "pollution-as-world3",
+        "verdict": "holds"
+      },
+      {
+        "all_ledgers_closed": true,
+        "digest": "e7d1528ff5cae634",
+        "end": 10413792000,
+        "events": 13652,
+        "id": "resources-as-world3",
+        "made": 1797583057,
+        "name": "w2-regions",
+        "seed": 1,
+        "set": {
+          "resources.initial": "1000000000000.0"
+        },
+        "start": -2208988800,
+        "variant": "resources-as-world3",
+        "verdict": "holds"
+      },
+      {
+        "all_ledgers_closed": true,
+        "digest": "029172547b9e8414",
+        "end": 10413792000,
+        "events": 13648,
+        "id": "resources-double",
+        "made": 1797583058,
+        "name": "w2-regions",
+        "seed": 1,
+        "set": {
+          "resources.initial": "2000000000000.0"
+        },
+        "start": -2208988800,
+        "variant": "resources-double",
+        "verdict": "holds"
+      },
+      {
+        "all_ledgers_closed": true,
+        "digest": "65a1e720124bb588",
+        "end": 10413792000,
+        "events": 13638,
+        "id": "substitute-cheap-2040",
+        "made": 1797583062,
+        "name": "w2-regions",
+        "seed": 1,
+        "set": {
+          "resources.renewable_cost": "0.08",
+          "resources.renewable_from": "2040",
+          "resources.renewable_max": "0.95"
+        },
+        "start": -2208988800,
+        "variant": "substitute-cheap-2040",
+        "verdict": "holds"
+      },
+      {
+        "all_ledgers_closed": true,
+        "digest": "ff3b1ba4e4acb241",
+        "end": 10413792000,
+        "events": 13638,
+        "id": "substitute-costly-2040",
+        "made": 1797583063,
+        "name": "w2-regions",
+        "seed": 1,
+        "set": {
+          "resources.renewable_cost": "0.35",
+          "resources.renewable_from": "2040",
+          "resources.renewable_max": "0.95"
+        },
+        "start": -2208988800,
+        "variant": "substitute-costly-2040",
+        "verdict": "holds"
+      }
+    ],
+    "title": "The world in bioregions and states",
+    "variant": [
+      {
+        "name": "base",
+        "title": "As fitted to the record: resources ten times World3's, pollution that harms little"
+      },
+      {
+        "name": "resources-as-world3",
+        "set": {
+          "resources.initial": 1000000000000.0
+        },
+        "title": "Resources as World3 has them, a tenth as much"
+      },
+      {
+        "name": "resources-double",
+        "set": {
+          "resources.initial": 2000000000000.0
+        },
+        "title": "Resources at twice World3's, a fifth as much"
+      },
+      {
+        "name": "pollution-as-world3",
+        "set": {
+          "pollution.from_farming": 0.0008938,
+          "pollution.from_industry": 0.02156
+        },
+        "title": "Pollution as World3 has it: it lingers, wears out soil and shortens lives"
+      },
+      {
+        "name": "borders-closed-2030",
+        "set": {
+          "trade.closed_from": 2030
+        },
+        "title": "From 2030 no food crosses a border"
+      },
+      {
+        "name": "substitute-cheap-2040",
+        "set": {
+          "resources.renewable_cost": 0.08,
+          "resources.renewable_from": 2040,
+          "resources.renewable_max": 0.95
+        },
+        "title": "A cheap substitute replaces the resource stock, 2040 to 2080"
+      },
+      {
+        "name": "substitute-costly-2040",
+        "set": {
+          "resources.renewable_cost": 0.35,
+          "resources.renewable_from": 2040,
+          "resources.renewable_max": 0.95
+        },
+        "title": "A costly substitute replaces the resource stock, 2040 to 2080"
+      },
+      {
+        "name": "half-protected-2030",
+        "set": {
+          "farms.protect_from": 2030,
+          "farms.protect_share": 0.5
+        },
+        "title": "From 2030 half of the land that could still be converted is set aside"
+      }
+    ]
   },
   {
     "area": "guest",

@@ -1,19 +1,19 @@
 <script>
-  // The land in bioregions on a globe, with the world model's runs played over them. What is measured: the
-  // bioregions (grouped from RESOLVE's ecoregions), the people in each (WorldPop), the states that share each, the
-  // state of nature (RESOLVE's classes), today's life expectancy and income (statistics of states, carried to the
-  // bioregion by where people live). What is arranged: how the one-world model's rise and fall is shared out
-  // between places (`lifeAt` below). The page says which is which.
+  // The land in bioregions on a globe, with the regional model's runs played over them. Measured: the bioregions
+  // (One Earth's framework laid on RESOLVE's ecoregions), the people in each today (WorldPop), the states that share
+  // each, the state of nature (RESOLVE's classes), today's life expectancy (states' figures, carried by where people
+  // live). Computed by the engine: people, years of life, food and cropland per bioregion from 1900 to 2300, in the
+  // runs of projects/anselm/world-in-bioregions, read every fifth year and joined by straight lines between.
   import * as THREE from 'three'
   import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
   import { link } from './router.svelte.js'
 
   const q = new URLSearchParams(location.search)
-  const FIRST = 1900, LAST = 2099, TODAY = 2023
-  let data = $state(null), limits = $state(null), error = $state(null)
-  let runId = $state(q.get('run') ?? 'standard')
+  const FIRST = 1900, LAST = 2295, TODAY = 2020
+  let data = $state(null), index = $state(null), run = $state(null), error = $state(null)
+  let runId = $state(q.get('run') ?? 'base')
   let year = $state(Math.max(FIRST, Math.min(LAST, Number(q.get('y')) || TODAY)))
-  let mode = $state(['life', 'nature', 'states'].includes(q.get('show')) ? q.get('show') : 'life')
+  let mode = $state(['life', 'food', 'land', 'nature', 'states'].includes(q.get('show')) ? q.get('show') : 'life')
   let chosen = $state(Number(q.get('r')) || null)
   let playing = $state(false)
   let canvas = $state(null), box = $state(null), width = $state(600), ready = $state(0)
@@ -22,12 +22,16 @@
 
   $effect(() => { document.title = 'The land in bioregions · esim' })
   $effect(() => {
-    Promise.all(['/world/bioregions.json', '/world/limits.json'].map((u) => fetch(u).then((r) => r.json())))
-      .then(([b, l]) => { data = b; limits = l }).catch((e) => { error = e.message })
+    Promise.all(['/world/bioregions.json', '/world/places.json'].map((u) => fetch(u).then((r) => r.json())))
+      .then(([b, l]) => { data = b; index = l }).catch((e) => { error = e.message })
+  })
+  $effect(() => {
+    const id = runId
+    fetch(`/world/places-${id}.json`).then((r) => r.json()).then((r) => { if (id === runId) run = r }).catch((e) => { error = e.message })
   })
   $effect(() => {
     const p = new URLSearchParams()
-    if (runId !== 'standard') p.set('run', runId)
+    if (runId !== 'base') p.set('run', runId)
     if (year !== TODAY) p.set('y', year)
     if (mode !== 'life') p.set('show', mode)
     if (chosen) p.set('r', chosen)
@@ -39,27 +43,19 @@
     return () => clearInterval(id)
   })
 
-  const run = $derived(limits?.runs.find((r) => r.id === runId) ?? limits?.runs[0] ?? null)
-  const standard = $derived(limits?.runs.find((r) => r.id === 'standard') ?? limits?.runs[0] ?? null)
   const byId = $derived(data ? Object.fromEntries(data.regions.map((r) => [r.id, r])) : {})
   const region = $derived(chosen ? byId[chosen] ?? null : null)
-  const i = $derived(year - FIRST)
-
-  // How hard a change in the world's average falls on each bioregion: 1.5 for the poorest person's region, 0.5 for
-  // the richest, 1 on average over people. A guess, stated on the page: when the world has less, the poor are outbid.
-  const weight = $derived.by(() => {
-    if (!data) return {}
-    const rows = data.regions.filter((r) => r.income != null && r.people > 0).sort((a, b) => a.income - b.income)
-    const total = rows.reduce((s, r) => s + r.people, 0), out = {}
-    let below = 0
-    for (const r of rows) { out[r.id] = 1.5 - (below + r.people / 2) / total; below += r.people }
-    return out
-  })
-  // Today's measured figure for the place, moved by the model's change since today. The standard run stands for today.
-  function lifeAt(r, k = i, of = run) {
-    if (!r || r.life == null || !of || !standard) return null
-    return Math.max(20, Math.min(90, r.life + (of.life[k] - standard.life[TODAY - FIRST]) * (weight[r.id] ?? 1)))
+  const col = $derived(run ? Object.fromEntries(run.ids.map((id, k) => [id, k])) : {})
+  const timed = $derived(mode === 'life' || mode === 'food' || mode === 'land')
+  // a bioregion's value in a year: the run's five-year steps joined by straight lines
+  function at(what, r, y = year) {
+    if (!run || !r || col[r.id] == null) return null
+    const x = Math.max(0, Math.min(run.years.length - 1, (y - run.years[0]) / 5)), k = Math.min(run.years.length - 2, Math.floor(x)), f = x - k
+    const a = run[what][k][col[r.id]], b = run[what][k + 1][col[r.id]]
+    return a == null || b == null ? null : a + (b - a) * f
   }
+  const lifeAt = (r, y = year) => { const n = at('people', r, y); return n != null && n >= 1000 ? at('life', r, y) : null }
+  const wi = $derived(Math.max(0, Math.min(399, year - FIRST)))
 
   const VIRIDIS = [[68, 1, 84], [59, 82, 139], [33, 145, 140], [94, 201, 98], [253, 231, 37]]
   const NATURE = { 1: [26, 127, 90], 2: [127, 191, 123], 3: [230, 196, 92], 4: [192, 96, 58] }
@@ -69,6 +65,8 @@
   const css = (c) => `rgb(${c[0]},${c[1]},${c[2]})`
   function colourOf(r) {
     if (mode === 'nature') return NATURE[Math.max(1, Math.min(4, Math.round(r.nature)))]
+    if (mode === 'food') { const n = at('people', r), v = at('food', r); return n == null || n < 1000 ? null : ramp([[122, 28, 28], [214, 120, 60], [236, 226, 190], [120, 180, 150], [20, 110, 100]], v / 230 / 4) }
+    if (mode === 'land') { const v = at('crop', r); return v == null ? null : ramp([[240, 240, 232], [222, 196, 110], [176, 110, 40], [96, 50, 20]], v / 0.6) }
     if (mode === 'states') { const top = r.countries[0]; return r.people > 0 && top ? ramp([[236, 240, 240], [14, 154, 166], [10, 60, 80]], (1 - top.people / r.people) / 0.75) : null }
     const v = lifeAt(r); return v == null ? null : ramp(VIRIDIS, (v - LIFE_LO) / (LIFE_HI - LIFE_LO))
   }
@@ -169,7 +167,7 @@
     three.renderer.setSize(width, height, false); three.camera.aspect = width / height; three.camera.updateProjectionMatrix()
   })
   $effect(() => {                         // the colours of the year, one per bioregion
-    void ready; void i; void mode; void run
+    void ready; void year; void mode; void run
     if (!three || !data) return
     const dark = matchMedia('(prefers-color-scheme: dark)').matches, none = dark ? [58, 62, 68] : [200, 204, 208], px = three.lut.image.data
     for (const r of data.regions) { const c = colourOf(r) ?? none; px.set([c[0], c[1], c[2], 255], r.id * 4) }
@@ -183,23 +181,24 @@
   })
 
   const big = (n) => (n >= 1e9 ? (n / 1e9).toFixed(2) + ' billion' : n >= 1e6 ? (n / 1e6).toFixed(n >= 1e7 ? 0 : 1) + ' million' : n >= 1e3 ? Math.round(n / 1e3) + ' thousand' : String(Math.round(n)))
-  const said = $derived(run ? run.said.filter((s) => s[0] <= year).slice(-2).reverse() : [])
+  const said = $derived(run ? run.said.filter((s) => s[0] <= year).slice(-3).reverse() : [])
   const ranked = $derived.by(() => {
     if (!data || !run) return []
-    return data.regions.filter((r) => r.life != null && r.people > 2e7).map((r) => ({ r, now: lifeAt(r), today: r.life })).sort((a, b) => (a.now - a.today) - (b.now - b.today))
+    return data.regions.filter((r) => at('people', r, TODAY) > 2e7).map((r) => ({ r, now: lifeAt(r), today: lifeAt(r, TODAY), people: at('people', r) })).filter((x) => x.now != null && x.today != null).sort((a, b) => (a.now - a.today) - (b.now - b.today))
   })
   const spark = $derived.by(() => {
-    if (!region || region.life == null || !run) return null
-    const X = (k) => (k / (LAST - FIRST)) * 280, Y = (v) => 70 - ((v - 20) / 70) * 70
-    const path = (of) => of.life.map((_, k) => `${k ? 'L' : 'M'}${X(k).toFixed(1)},${Y(lifeAt(region, k, of)).toFixed(1)}`).join('')
-    return { run: path(run), standard: run.id === 'standard' ? null : path(standard), x: X(i), y: Y(lifeAt(region)), today: X(TODAY - FIRST) }
+    if (!region || !run || lifeAt(region, TODAY) == null) return null
+    const X = (y) => ((y - FIRST) / (LAST - FIRST)) * 280, top = Math.max(...run.years.map((y) => at('people', region, y) ?? 0), 1)
+    const line = (f) => run.years.map((y, k) => `${k ? 'L' : 'M'}${X(y).toFixed(1)},${f(y).toFixed(1)}`).join('')
+    return { life: line((y) => 70 - (((at('life', region, y) ?? 20) - 20) / 70) * 70), people: line((y) => 70 - ((at('people', region, y) ?? 0) / top) * 66), x: X(year), today: X(TODAY) }
   })
+  const pc = (v) => (v == null ? 'no figure' : Math.round(v * 100) + '%')
 </script>
 
 <a use:link={{}} class="floating left-3 top-3 hover:text-brand">← esim</a>
 
 <h1 class="text-xl font-medium">The land in bioregions</h1>
-<p class="mt-1 max-w-3xl text-sm muted">The coloured patches are {data?.regions.length ?? ''} bioregions: stretches of land that share a climate and a kind of living cover. The thin lines are states. People live in the first and are counted, taxed and fed by the second. Tap a patch to see who lives there and which states share it, then move the year to see one run of a world model fall on it. This is a sketch.</p>
+<p class="mt-1 max-w-3xl text-sm muted">The coloured patches are {data?.regions.length ?? ''} bioregions: stretches of land that share a climate and a kind of living cover. The thin lines are states. People live and farm in the first; industry, health services and the trade in food belong to the second. Move the year from 1900 to 2300 to watch one run of a model of both, and tap a patch for its numbers. Everything after 2020 is the model running on from its assumptions, not a forecast.</p>
 
 {#if error}<p class="mt-6 text-sm text-leak">{error}</p>{/if}
 
@@ -211,39 +210,42 @@
 
     <div class="mt-2 flex flex-wrap items-center gap-1.5 text-xs">
       <span class="label mr-1">colour by</span>
-      {#each [['life', 'years of life'], ['nature', 'state of nature'], ['states', 'how many states share it']] as [id, words]}
+      {#each [['life', 'years of life'], ['food', 'food'], ['land', 'land under crops'], ['nature', 'state of nature today'], ['states', 'states that share it']] as [id, words]}
         <button class="rounded-[3px] border px-2 py-0.5 {mode === id ? 'border-brand text-brand' : 'border-neutral-300 hover:border-brand dark:border-neutral-700'}" onclick={() => (mode = id)}>{words}</button>
       {/each}
     </div>
     <div class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
       {#if mode === 'life'}
-        <span class="muted">a life of</span>
-        <span class="flex items-center gap-1"><span class="mono">{LIFE_LO}</span><span class="block h-2 w-40 rounded-[2px]" style="background:linear-gradient(to right,{VIRIDIS.map(css).join(',')})"></span><span class="mono">{LIFE_HI} years</span></span>
-        <span class="flex items-center gap-1"><span class="block h-2 w-3 rounded-[2px] bg-neutral-300 dark:bg-neutral-600"></span><span class="muted">no figure</span></span>
+        <span class="flex items-center gap-1"><span class="muted">a life of</span><span class="mono">{LIFE_LO}</span><span class="block h-2 w-40 rounded-[2px]" style="background:linear-gradient(to right,{VIRIDIS.map(css).join(',')})"></span><span class="mono">{LIFE_HI} years</span></span>
+      {:else if mode === 'food'}
+        <span class="flex items-center gap-1"><span class="muted">none</span><span class="block h-2 w-40 rounded-[2px]" style="background:linear-gradient(to right,rgb(122,28,28),rgb(214,120,60) 25%,rgb(236,226,190) 50%,rgb(120,180,150) 75%,rgb(20,110,100))"></span><span class="muted">four times what a person needs; the need is a quarter of the way along</span></span>
+      {:else if mode === 'land'}
+        <span class="flex items-center gap-1"><span class="muted">no crops</span><span class="block h-2 w-40 rounded-[2px]" style="background:linear-gradient(to right,rgb(240,240,232),rgb(222,196,110),rgb(176,110,40),rgb(96,50,20))"></span><span class="muted">three fifths of the land under crops</span></span>
       {:else if mode === 'nature'}
         {#each [1, 2, 3, 4] as k}<span class="flex items-center gap-1"><span class="block h-2 w-3 rounded-[2px]" style="background:{css(NATURE[k])}"></span>{NATURE_WORDS[k]}</span>{/each}
       {:else}
         <span class="flex items-center gap-1"><span class="muted">one state holds nearly everyone</span><span class="block h-2 w-32 rounded-[2px]" style="background:linear-gradient(to right,rgb(236,240,240),rgb(14,154,166),rgb(10,60,80))"></span><span class="muted">no state holds more than a quarter</span></span>
       {/if}
+      {#if timed}<span class="flex items-center gap-1"><span class="block h-2 w-3 rounded-[2px] bg-neutral-300 dark:bg-neutral-600"></span><span class="muted">nobody, or no figure</span></span>{/if}
     </div>
 
-    {#if mode === 'life'}
+    {#if timed}
       <div class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm">
-        <button class="rounded-[3px] border border-neutral-300 px-2 py-0.5 hover:border-brand hover:text-brand dark:border-neutral-700" onclick={() => { if (year >= LAST) year = TODAY; playing = !playing }}>{playing ? 'pause' : 'play'}</button>
+        <button class="rounded-[3px] border border-neutral-300 px-2 py-0.5 hover:border-brand hover:text-brand dark:border-neutral-700" onclick={() => { if (year >= LAST) year = FIRST; playing = !playing }}>{playing ? 'pause' : 'play'}</button>
         <span class="mono text-lg">{year}</span>
         <input class="min-w-40 flex-1 accent-[var(--color-brand)]" type="range" min={FIRST} max={LAST} bind:value={year} aria-label="year" />
       </div>
       <div class="mt-2 flex flex-wrap gap-1.5 text-xs">
-        {#each limits?.runs ?? [] as r}
+        {#each index?.runs ?? [] as r}
           <button class="rounded-[3px] border px-2 py-0.5 text-left {r.id === runId ? 'border-brand text-brand' : 'border-neutral-300 hover:border-brand dark:border-neutral-700'}" onclick={() => (runId = r.id)}>{r.title}</button>
         {/each}
       </div>
       {#if run}
         <p class="mt-2 text-sm">
-          <span class="muted">In {year}, in the run</span> <a class="text-brand hover:underline" href={run.run}>{run.id}</a><span class="muted">, the model's world has</span>
-          <span class="mono">{big(run.people[i])}</span> <span class="muted">people,</span>
-          <span class="mono">{Math.round((run.food[i] / 230) * 100)}%</span> <span class="muted">of the food a person needs, and</span>
-          <span class="mono">{Math.round(run.resources[i] * 100)}%</span> <span class="muted">of its resources left.</span>
+          <span class="muted">In {year}, in the run</span> <a class="text-brand hover:underline" href={run.run}>{run.id}</a><span class="muted">, the world has</span>
+          <span class="mono">{big(run.world.people[wi])}</span> <span class="muted">people living</span> <span class="mono">{Math.round(run.world.life[wi])}</span> <span class="muted">years,</span>
+          <span class="mono">{big(run.world.short[wi])}</span> <span class="muted">of them where there is less food than a person needs, and</span>
+          <span class="mono">{Math.round(run.world.resources[wi] * 100)}%</span> <span class="muted">of its resources left.</span>
         </p>
         {#each said as s, k}<p class="mt-1 text-sm {k ? 'muted' : ''}">{s[1]}</p>{/each}
       {/if}
@@ -252,26 +254,26 @@
 
   <div class="min-w-0">
     {#if region}
-      <div class="label">{region.realm} · {region.biome}</div>
+      <div class="label">{region.code ? region.code + ' · ' : ''}{region.subrealm ?? region.realm} · {region.biome}</div>
       <h2 class="text-lg font-medium">{region.name}</h2>
-      <p class="text-sm muted">{big(region.people)} people on {big(region.area_km2)} square kilometres{region.ecoregions > 1 ? `, ${region.ecoregions} ecoregions, among them ${region.largest.slice(1, 3).join(' and ')}` : ''}.</p>
+      <p class="text-sm muted">{big(region.area_km2)} square kilometres, {region.ecoregions} ecoregion{region.ecoregions === 1 ? '' : 's'}{region.ecoregions > 1 ? `, the largest ${region.largest.slice(0, 2).join(' and ')}` : ''}. Counted here in 2020: {big(region.people)} people.</p>
 
-      {#if region.life != null && run}
-        <div class="mt-3 grid grid-cols-2 gap-3">
-          <div><span class="mono block text-2xl">{Math.round(lifeAt(region))}</span><span class="block text-xs muted">years of life here in {year}, in this run</span></div>
-          <div><span class="mono block text-2xl">{Math.round(region.life)}</span><span class="block text-xs muted">years today, as its states report</span></div>
+      {#if run && at('people', region) != null}
+        <div class="mt-3 grid grid-cols-2 gap-x-3 gap-y-2">
+          <div><span class="mono block text-2xl">{big(at('people', region))}</span><span class="block text-xs muted">people here in {year}, in this run</span></div>
+          <div><span class="mono block text-2xl">{lifeAt(region) == null ? '–' : Math.round(lifeAt(region))}</span><span class="block text-xs muted">years of life{region.life != null ? ` (its states report ${Math.round(region.life)} today)` : ''}</span></div>
+          <div><span class="mono block text-2xl">{lifeAt(region) == null ? '–' : pc(at('food', region) / 230)}</span><span class="block text-xs muted">of the food a person needs, after trade</span></div>
+          <div><span class="mono block text-2xl">{pc(at('crop', region))}</span><span class="block text-xs muted">of its land under crops{at('left', region) != null ? `; ${pc(at('left', region))} of its farmable land not yet converted` : ''}</span></div>
         </div>
         {#if spark}
-          <svg viewBox="0 0 280 74" class="mt-2 block w-full max-w-sm" role="img" aria-label="Years of life in this bioregion from 1900 to 2099 in this run">
+          <svg viewBox="0 0 280 74" class="mt-2 block w-full max-w-sm" role="img" aria-label="People and years of life in this bioregion from 1900 to 2295 in this run">
             <line x1={spark.today} x2={spark.today} y1="0" y2="70" stroke="currentColor" stroke-opacity="0.25" stroke-dasharray="2 3" />
-            {#if spark.standard}<path d={spark.standard} fill="none" stroke="currentColor" stroke-opacity="0.35" stroke-width="1" />{/if}
-            <path d={spark.run} fill="none" stroke="var(--color-brand)" stroke-width="1.5" />
-            <circle cx={spark.x} cy={spark.y} r="3" fill="var(--color-brand)" />
+            <path d={spark.people} fill="none" stroke="currentColor" stroke-opacity="0.45" stroke-width="1" />
+            <path d={spark.life} fill="none" stroke="var(--color-brand)" stroke-width="1.5" />
+            <line x1={spark.x} x2={spark.x} y1="0" y2="70" stroke="var(--color-brand)" stroke-opacity="0.6" />
           </svg>
-          <p class="text-xs muted">1900 to 2099. The dashed line is today.{spark.standard ? ' The grey line is the standard run.' : ''}</p>
+          <p class="text-xs muted">1900 to 2295: years of life in colour, people in grey (each to its own scale). The dashed line is 2020.</p>
         {/if}
-      {:else}
-        <p class="mt-3 text-sm muted">The states that share this place report no life expectancy for most of its people, so the model's run is not drawn here.</p>
       {/if}
 
       <div class="mt-4 label">The states that share it, by people</div>
@@ -284,26 +286,26 @@
           </div>
         {/each}
       </div>
-      <p class="mt-3 text-sm"><span class="label">nature</span> <span class="ml-1 inline-block h-2 w-3 rounded-[2px] align-middle" style="background:{css(NATURE[Math.max(1, Math.min(4, Math.round(region.nature)))])}"></span> {NATURE_WORDS[Math.max(1, Math.min(4, Math.round(region.nature)))]} <span class="muted">(the mapmakers' own class, averaged by area: {region.nature.toFixed(1)} on a scale from 1, half protected, to 4, imperiled)</span></p>
-      {#if region.income != null}<p class="mt-1 text-sm"><span class="label">income</span> about <span class="mono">${big(region.income)}</span> a person a year, as its states report. <span class="muted">When the world has less, this run takes {(weight[region.id] ?? 1) > 1.1 ? 'more than the average' : (weight[region.id] ?? 1) < 0.9 ? 'less than the average' : 'about the average'} from here ({(weight[region.id] ?? 1).toFixed(2)} times).</span></p>{/if}
-      <p class="mt-2 text-xs muted">The name is that of the largest ecoregion in the group, which is not always where most of its people live.</p>
+      <p class="mt-3 text-sm"><span class="label">nature today</span> <span class="ml-1 inline-block h-2 w-3 rounded-[2px] align-middle" style="background:{css(NATURE[Math.max(1, Math.min(4, Math.round(region.nature)))])}"></span> {NATURE_WORDS[Math.max(1, Math.min(4, Math.round(region.nature)))]} <span class="muted">(the ecoregion map's own class, averaged by area: {region.nature.toFixed(1)} on a scale from 1, half protected, to 4, imperiled)</span></p>
+      <p class="mt-2 text-xs muted">In this model the people of one state share its food, its health services and its death rate wherever in the state they live. So this bioregion's years of life are the average over the states above, and its land is worked by all of them.</p>
+      {#if region.url}<p class="mt-1 text-xs"><a class="text-brand hover:underline" href={region.url} rel="noopener">One Earth's page for this bioregion</a></p>{/if}
       <button class="mt-2 text-xs text-brand hover:underline" onclick={() => (chosen = null)}>← all bioregions</button>
     {:else if data}
-      {#if mode === 'life' && ranked.length}
-        <div class="label">Where this run falls hardest by {year}</div>
-        <p class="mt-1 text-xs muted">Years of life against today, among bioregions with more than 20 million people.</p>
+      {#if timed && ranked.length}
+        <div class="label">Years of life in {year} against 2020, in this run</div>
+        <p class="mt-1 text-xs muted">Among bioregions with more than 20 million people in 2020: the seven that lose most and the three that lose least.</p>
         <div class="mt-2 space-y-1">
           {#each [...ranked.slice(0, 7), ...ranked.slice(-3)] as row, k}
-            {#if k === 7}<div class="label pt-2">and least</div>{/if}
+            {#if k === 7}<div class="h-2"></div>{/if}
             <button class="grid w-full grid-cols-[1fr_auto_auto] items-baseline gap-2 text-left text-sm hover:text-brand" onclick={() => (chosen = row.r.id)}>
               <span class="truncate">{row.r.name}</span>
-              <span class="text-xs muted">{row.r.countries.slice(0, 2).map((c) => c.iso3).join(', ')}</span>
-              <span class="mono w-24 text-right tabular-nums">{Math.round(row.today)} → {Math.round(row.now)}</span>
+              <span class="mono text-xs muted tabular-nums">{big(row.people)}</span>
+              <span class="mono w-20 text-right tabular-nums">{Math.round(row.today)} → {Math.round(row.now)}</span>
             </button>
           {/each}
         </div>
       {:else}
-        <div class="label">The most crowded bioregions</div>
+        <div class="label">The most crowded bioregions in 2020</div>
         <div class="mt-2 space-y-1">
           {#each [...data.regions].sort((a, b) => b.people - a.people).slice(0, 10) as r}
             <button class="grid w-full grid-cols-[1fr_auto] items-baseline gap-2 text-left text-sm hover:text-brand" onclick={() => (chosen = r.id)}>
@@ -312,8 +314,9 @@
           {/each}
         </div>
       {/if}
-      <p class="mt-4 text-xs muted">What is measured and what is arranged. The bioregions are this project's own grouping, by a stated rule, of the 846 ecoregions of RESOLVE Ecoregions 2017; they are not One Earth's bioregions. The people are WorldPop's count for 2020, placed by where they live. Life expectancy and income are statistics of states (World Bank), carried to a bioregion as the average over the people in it: that is what the states donate, and it hides every difference inside a state. The state of nature is the ecoregion map's own class.</p>
-      <p class="mt-2 text-xs muted">The run is a model of the world as one place, <a class="text-brand hover:underline" href="/anselm/limits-to-growth">The limits to growth, replayed</a>. It has no places in it. This page shares its rise and fall out between bioregions by one rule: each starts from today's reported figure and moves by the model's change since 2023, one and a half times as much for the poorest and half as much for the richest. That rule is a guess. The model itself is already behind the record: it has 58 years of life in 2023 where the world has 73. Nothing here is a forecast for a place.</p>
+      <p class="mt-4 text-xs muted">What is measured. The bioregions are One Earth's framework, laid on the RESOLVE ecoregion map. The people of 2020 are WorldPop's count. The state of nature is the ecoregion map's own class. Each state's people, cropland and income in 1900 and its record since are from Our World in Data (HYDE, the Maddison Project, the UN).</p>
+      <p class="mt-2 text-xs muted">What is computed. The years, people, food and cropland over time come from the simulator's run <a class="text-brand hover:underline" href="/anselm/world-in-bioregions">The world in bioregions and states</a>: the forms of the 1972 world model, applied to each state, with farmland kept by bioregion and food traded across borders. Its constants were fitted to the record up to 2020.{#if index?.check_2020}{" "}In 2020 the base run has {big(index.check_2020.people_world_model)} people where {big(index.check_2020.people_world_record)} were counted, and its years of life are {index.check_2020.life_rms} years off for the average person, state by state.{/if}</p>
+      <p class="mt-2 text-xs muted">What it cannot show. Nobody migrates. Only food is traded. There is no climate, no money and no government that can fail. Where the cropland of 1900 lay inside a state is a proxy, not a map. The record fits several assumptions about resources almost equally well, and they part after 2020: try the other runs.</p>
       <p class="mt-2 text-xs muted">Sources: {data.source}</p>
     {/if}
   </div>

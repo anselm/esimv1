@@ -1,0 +1,103 @@
+{
+  "entities": [
+    {
+      "id": "run",
+      "run": {
+        "close_every": "365d",
+        "end": "2300-01-01",
+        "name": "w2-regions",
+        "notes": "206 states, 185 bioregions, the pieces where they overlap; half-year steps. Fitted to the record to 2020 and run on to 2300.",
+        "seed": 1,
+        "start": "1900-01-01"
+      }
+    },
+    {
+      "id": "resources",
+      "kind": "limits.resources",
+      "params": {
+        "dt_years": 0.5,
+        "initial": 10000000000000
+      }
+    },
+    {
+      "id": "states",
+      "kind": "regions.states",
+      "params": {
+        "dt_years": 0.5,
+        "folder": "bioregions"
+      }
+    },
+    {
+      "id": "farms",
+      "kind": "regions.farms",
+      "params": {
+        "dt_years": 0.5,
+        "folder": "bioregions"
+      }
+    },
+    {
+      "id": "trade",
+      "kind": "regions.trade",
+      "params": {
+        "folder": "bioregions"
+      }
+    },
+    {
+      "id": "pollution",
+      "kind": "limits.pollution",
+      "params": {
+        "dt_years": 0.5,
+        "from_farming": 5e-6,
+        "from_industry": 0.0002
+      }
+    },
+    {
+      "id": "people",
+      "kind": "regions.people",
+      "params": {
+        "dt_years": 0.5,
+        "folder": "bioregions"
+      }
+    },
+    {
+      "id": "record",
+      "kind": "obs.table",
+      "params": {
+        "columns": [
+          [
+            "people",
+            "people"
+          ],
+          [
+            "life_expectancy",
+            "yr"
+          ]
+        ],
+        "file": "world-record.csv",
+        "folder": "limits",
+        "prefix": "record."
+      }
+    },
+    {
+      "audit": {
+        "scores": [
+          [
+            "regions.people",
+            "record.people"
+          ],
+          [
+            "regions.life_expectancy",
+            "record.life_expectancy"
+          ]
+        ]
+      },
+      "id": "audit"
+    }
+  ],
+  "from": {
+    "entry": "core/manifests/w2-regions.js",
+    "hash": "sha256:fa0ad6e109d1959adbfcdcb5eb7543d2e964605ebd9c6af479194bade2d1f983",
+    "language": "javascript"
+  },
+  "manifest": "manifest/1"
+}

@@ -71,6 +71,10 @@ So the answer to the narrow question is yes: the outcome these writers describe 
 without strain. It is also not the only thing that comes out, and what separates the runs is a short list of
 assumptions that can be argued about one at a time.
 
+The runs go on to 2300. World3 itself stops at 2100, and the two centuries after add nothing new to the model: in
+the standard run the population keeps falling, to 2.9 billion in 2299. The same parts taken apart by place, with a
+fit to the record, are in [The world in bioregions and states](/anselm/world-in-bioregions).
+
 ## What it leaves out
 
 - **Money, debt and trade.** Industry here divides a physical output by fixed tables. A financial crisis cannot

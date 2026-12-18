@@ -37,7 +37,7 @@
   })
   $effect(() => {
     if (!playing) return
-    const id = setInterval(() => { if (year >= LAST) playing = false; else year += 1 }, 350)
+    const id = setInterval(() => { if (year >= LAST) playing = false; else year += 1 }, 120)
     return () => clearInterval(id)
   })
 
@@ -47,6 +47,12 @@
   const byId = $derived(world ? Object.fromEntries(world.cards.map((c) => [c.id, c])) : {})
   const card = $derived(chosen ? byId[chosen] : null)
   const regionRows = $derived(run ? regions(world, run, i) : [])
+  function peopleOf(name) {            // the region's people and years of life in the year shown, between the run's five-year steps
+    const p = world?.people, r = p?.regions[name]
+    if (!r) return null
+    const x = Math.max(0, Math.min(p.years.length - 1, (year - p.years[0]) / 5)), k = Math.min(p.years.length - 2, Math.floor(x)), f = x - k
+    return { people: r.people[k] + (r.people[k + 1] - r.people[k]) * f, life: r.life[k] + (r.life[k + 1] - r.life[k]) * f }
+  }
   const harmOf = (id, at = i, r = run) => r?.cards[id]?.harm[at] ?? null
   const tips = $derived(run ? run.path.tipping.filter((t) => t.year <= year) : [])
   const linked = $derived.by(() => {
@@ -336,15 +342,16 @@
       <button class="mt-2 text-xs text-brand hover:underline" onclick={() => (chosen = null)}>← the regions</button>
     {:else}
       <div class="label">The regions in {year}</div>
-      <p class="mt-1 text-xs muted">Two bottom lines for each: living systems and people, 100 intact and 0 spent, from the cards in it.</p>
+      <p class="mt-1 text-xs muted">Living systems: how intact, out of 100, by the cards in the region (an arranged score). People: how many live there and how long, from the simulator's run of <a class="text-brand hover:underline" href="/anselm/world-in-bioregions">the world in bioregions and states</a>, which does not feel the cards or the warming.</p>
       <div class="mt-2 space-y-1.5">
         {#each regionRows as r}
           <div>
             <button class="grid w-full grid-cols-[1fr_auto_auto] items-center gap-2 text-left text-sm hover:text-brand" onclick={() => (openRegion = openRegion === r.name ? null : r.name)}>
               <span>{r.name}</span>
-              {#each [['nature', r.nature], ['people', r.people]] as [name, v]}
+              {#each [['living systems', r.nature]] as [name, v]}
                 <span class="flex items-center gap-1" title={name}><span class="text-[10px] muted">{name}</span><span class="block h-1.5 w-12 rounded-[2px] bg-neutral-200 dark:bg-neutral-800"><span class="block h-1.5 rounded-[2px]" style="width:{pct(v)}%;background:{tone(1 - (v ?? 1))}"></span></span><span class="mono w-6 text-right text-xs">{pct(v)}</span></span>
               {/each}
+              <span class="mono w-36 text-right text-xs tabular-nums">{#if peopleOf(r.name)}{peopleOf(r.name).people >= 1e9 ? (peopleOf(r.name).people / 1e9).toFixed(2) + ' bn' : Math.round(peopleOf(r.name).people / 1e6) + ' M'} · {Math.round(peopleOf(r.name).life)} yrs{/if}</span>
             </button>
             {#if openRegion === r.name}
               <div class="mb-2 ml-2 mt-1 flex flex-wrap gap-1">

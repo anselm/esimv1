@@ -1,0 +1,61 @@
+# A project: who asked for what, in their words, and the manifest beside it.
+area = "anselm"
+name = "world-in-bioregions"
+title = "The world in bioregions and states"
+featured = false
+description = "The world from 1900 to 2300 as 206 states and 185 bioregions. People live and farm in the pieces where the two overlap; states hold industry and trade food across their borders; bioregions hold the land. Fitted to each state's recorded people and life expectancy to 2020, then run on. The variants change one contested assumption at a time."
+created = "2026-12-18"
+by = "anselm, via claude 2026-12-18"
+engine = "0.4.0"
+
+[[variant]]
+name = "base"
+title = "As fitted to the record: resources ten times World3's, pollution that harms little"
+
+[[variant]]
+name = "resources-as-world3"
+title = "Resources as World3 has them, a tenth as much"
+[variant.set]
+"resources.initial" = 1e12
+
+[[variant]]
+name = "resources-double"
+title = "Resources at twice World3's, a fifth as much"
+[variant.set]
+"resources.initial" = 2e12
+
+[[variant]]
+name = "pollution-as-world3"
+title = "Pollution as World3 has it: it lingers, wears out soil and shortens lives"
+[variant.set]
+"pollution.from_industry" = 0.02156
+"pollution.from_farming" = 0.0008938
+
+[[variant]]
+name = "borders-closed-2030"
+title = "From 2030 no food crosses a border"
+[variant.set]
+"trade.closed_from" = 2030
+
+[[variant]]
+name = "substitute-cheap-2040"
+title = "A cheap substitute replaces the resource stock, 2040 to 2080"
+[variant.set]
+"resources.renewable_from" = 2040
+"resources.renewable_max" = 0.95
+"resources.renewable_cost" = 0.08
+
+[[variant]]
+name = "substitute-costly-2040"
+title = "A costly substitute replaces the resource stock, 2040 to 2080"
+[variant.set]
+"resources.renewable_from" = 2040
+"resources.renewable_max" = 0.95
+"resources.renewable_cost" = 0.35
+
+[[variant]]
+name = "half-protected-2030"
+title = "From 2030 half of the land that could still be converted is set aside"
+[variant.set]
+"farms.protect_from" = 2030
+"farms.protect_share" = 0.5
