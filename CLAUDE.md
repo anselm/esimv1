@@ -650,3 +650,6 @@ how to run it. Development runs on canada1; a read-only copy is deployed to esim
   That night the pins were wired in: `regions.nature` (`core/crates/modules/src/nature.rs`) keeps six stocks per bioregion and plays
   the cards of `human-impacts.toml` (fields `mechanism`, `from`, `years`, `loss`, all guesses; `cases.csv` places them); soil and
   water scale the harvest; variants `no-cases`, `levers-2030`. After changing a card: rerun all twelve variants, then the build script.
+- Zenodo (2026-12-19, `devlog/20261219-archived-on-zenodo.md`): `esimv1` (v0.2.0, concept DOI 10.5281/zenodo.25440726) and
+  `esimv1-core` (v0.5.0, concept DOI 10.5281/zenodo.25440724) are archived on every GitHub release, permanently. A release is
+  therefore a publication and waits for Anselm's say; set `version` and `date-released` in `CITATION.cff` first.

@@ -1,5 +1,7 @@
 # esim
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25440726.svg)](https://doi.org/10.5281/zenodo.25440726)
+
 A whole-system simulator built as a bucket of tools: small modules of science on one
 clock, each reading real records, exchanging events and shared fields, moving conserved
 quantities through ledgers that must balance at every seam. A manifest arranges modules
