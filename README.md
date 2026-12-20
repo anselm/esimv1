@@ -36,7 +36,7 @@ other once an hour of simulated time; and two parts that affect each other withi
 hour (a fire and the wind it makes) would have to be one part or take a shorter step.
 `devlog/20261126-can-the-parts-be-separated.md` has the test and its limits.
 
-**Live, read-only: https://esimv1.exe.xyz/** · version 0.1.1 · code MIT
+**Live, read-only: https://esimv1.exe.xyz/** · version 0.2.0 · code MIT
 
 By Anselm Hook. The writing around this, and the reasons for it, are at **[anselm.substack.com](https://anselm.substack.com)**; the running commentary is **[@anselm](https://x.com/anselm)** on X. Subscribe and follow there if you want to see where it goes.
 
