@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "esimv1: a whole-system simulator built from separate modules"
+abstract: >-
+  A whole-system simulator built as a set of small modules on one clock. Each module reads
+  real records, exchanges events and shared fields with the others, and moves conserved
+  quantities through ledgers that must balance. A manifest arranges modules into a scenario,
+  and a run is a folder that can be replayed, scored and audited. This repository is the hub
+  that presents the scenarios; the engine is anselm/esimv1-core and the viewer is
+  anselm/esimv1-viewer.
+authors:
+  - family-names: Hook
+    given-names: Anselm
+license: MIT
+repository-code: "https://github.com/anselm/esimv1"
+url: "https://esimv1.exe.xyz/"
+keywords:
+  - simulation
+  - earth system
+  - digital twin
+  - wildfire
+  - climate
+  - bioregions

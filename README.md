@@ -232,6 +232,13 @@ its constructor, account for what it moves, register it, run it on a real stage,
 the manifest to the test that compares declarations against run logs. Competing kinds
 for the same thing are welcome; the record and the describes decide.
 
+## Authorship
+
+Anselm Hook directs the project: he sets the questions, the scenarios and the design, and decides what is
+published. Most of the code and documentation was written by Claude, Anthropic's language model, working
+at his direction. Each documentation page carries a stamp saying who wrote it and who ordered it.
+`CITATION.cff` gives the form to cite.
+
 ## Licence
 
 The code is MIT (`LICENSE`). The records the simulator reads are not in this repository;
