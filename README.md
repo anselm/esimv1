@@ -249,4 +249,8 @@ The code is MIT (`LICENSE`). The records the simulator reads are not in this rep
 each is fetched from its publisher under its own terms, listed in `data/catalog.toml` and
 on the Sources page, and several are free for non-commercial use only.
 
+Two files here are derived from another publisher's data and keep its terms: `web/public/world/bioregions.json`
+and `web/public/world/bioregions.png` are made from the One Earth Bioregions Framework (One Earth, 2023,
+oneearth.org), licensed CC BY-NC 4.0, for non-commercial use only.
+
 The code and the scenarios are at [github.com/anselm/esimv1](https://github.com/anselm/esimv1); the pages at [esimv1.exe.xyz](https://esimv1.exe.xyz/); the writing around it at [anselm.substack.com](https://anselm.substack.com).
