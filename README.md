@@ -236,9 +236,11 @@ for the same thing are welcome; the record and the describes decide.
 
 ## Authorship
 
-Anselm Hook directs the project: he sets the questions, the scenarios and the design, and decides what is
-published. Most of the code and documentation was written by Claude, Anthropic's language model, working
-at his direction. Each documentation page carries a stamp saying who wrote it and who ordered it.
+Anselm Hook conceived and directs the project. The architecture is his: separate modules on one clock,
+ledgers that must close, and the rule that a module computes its outcome and can be caught wrong by a
+record. So are the choice of scenarios and the judgement of what counts as checked. Most of the code and
+documentation was written by Claude, Anthropic's language model, to his design and under his review.
+Each documentation page carries a stamp saying who wrote it and who ordered it.
 `CITATION.cff` gives the form to cite.
 
 ## Licence
